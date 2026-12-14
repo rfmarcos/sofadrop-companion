@@ -1,0 +1,235 @@
+<resources>
+    <string name="app_name">Sofadrop Companion</string>
+    <string name="accessibility_service_description">Detecta Ambient Experience en Fire OS 8 y permite asignar botones del mando para Sofadrop.</string>
+
+    <string name="device_fire_os_8">Fire OS 8</string>
+    <string name="device_fire_os_7">Fire OS 7</string>
+    <string name="device_google_tv">Google TV</string>
+    <string name="device_android_tv">Android TV</string>
+
+    <string name="state_ok">OK</string>
+    <string name="state_missing">Falta</string>
+    <string name="state_off">Desactivado</string>
+    <string name="state_on">Activado</string>
+    <string name="sofadrop_installed">Instalado</string>
+    <string name="sofadrop_missing">No instalado</string>
+
+    <string name="section_setup">Configuración inicial</string>
+    <string name="section_screensaver">Salvapantallas</string>
+    <string name="section_remote">Atajos del mando</string>
+    <string name="section_info">Actualizaciones e info</string>
+    <string name="section_maintenance">Mantenimiento</string>
+
+    <string name="panel_status_title">Estado del sistema</string>
+    <string name="label_secure_settings">Ajustes seguros</string>
+    <string name="label_overlay">Superposición</string>
+    <string name="label_accessibility">Accesibilidad</string>
+    <string name="label_sofadrop">App Sofadrop</string>
+    <string name="panel_screensaver_label">Salvapantallas activo</string>
+    <string name="panel_active_ambient_replace">Sofadrop (sustituyendo Ambient)</string>
+    <string name="panel_default_context_title">Sofadrop Companion</string>
+    <string name="panel_default_context_desc">Configura el salvapantallas de tu TV sin ordenador y asigna botones del mando a acciones de Sofadrop.</string>
+    <string name="footer_version_fmt">v%1$s  ·  %2$s</string>
+    <string name="footer_up_to_date">Código abierto (MIT)</string>
+    <string name="footer_update_ready">Actualización %1$s</string>
+
+    <string name="setup_on_tv_title">1. Configurar en esta TV (sin PC)</string>
+    <string name="setup_on_tv_desc_ready">Ya configurado. Pulsa para reaplicar permisos.</string>
+    <string name="setup_on_tv_desc_pending">Desbloquea salvapantallas, tiempo de espera y atajos en un paso.</string>
+    <string name="setup_on_tv_help">Abre un breve túnel ADB privado dentro del propio Fire TV para conceder Ajustes seguros, Superposición y activar Accesibilidad sin ordenador.</string>
+
+    <string name="setup_qr_title">1. Configurar con el móvil (sin PC)</string>
+    <string name="setup_qr_desc_ready">Ya configurado. Pulsa para volver a vincular o reaplicar permisos.</string>
+    <string name="setup_qr_desc_pending">Concede permisos y activa Accesibilidad escaneando un QR.</string>
+    <string name="setup_qr_help">Levanta una web local y busca por mDNS los puertos de Depuración inalámbrica. Escribe el código de 6 dígitos en el móvil, o pulsa Ya vinculado si tu TV ya confía en esta app.</string>
+
+    <string name="setup_manual_adb_title">Comandos ADB manuales (alternativa)</string>
+    <string name="setup_manual_adb_desc_google">Alternativa si tu router o VPN bloquea la vinculación por QR.</string>
+    <string name="setup_manual_adb_desc_fire">Alternativa si usas una VPN siempre activa que bloquea la configuración local.</string>
+    <string name="setup_manual_adb_help">Muestra los comandos ADB exactos con la IP local de tu TV ya rellenada para Windows, Mac, Linux o Termux.</string>
+
+    <string name="setup_android_tv_picker_title">Abrir ajustes de salvapantallas</string>
+    <string name="setup_android_tv_picker_desc">Elige Sofadrop u otro salvapantallas directamente en Android TV.</string>
+    <string name="setup_android_tv_picker_help">En Android TV clásico puedes elegir cualquier salvapantallas DreamService desde los ajustes del sistema sin usar ADB.</string>
+
+    <string name="setup_accessibility_title">Servicio de Accesibilidad</string>
+    <string name="setup_accessibility_desc_on">Activado — listo para atajos del mando y Modo Ambiente.</string>
+    <string name="setup_accessibility_desc_off">Necesario para atajos del mando (y Modo Ambiente en Fire OS 8).</string>
+    <string name="setup_accessibility_help">Solo observa cambios de ventana (para detectar tu launcher o Ambient Experience en Fire OS 8) y las teclas mapeadas. Nunca lee contenido de pantalla.</string>
+
+    <string name="adb_off_title">Activa primero la depuración ADB</string>
+    <string name="adb_off_msg">1. Ve a Ajustes &gt; Mi Fire TV &gt; Acerca de y pulsa 7 veces sobre el nombre del dispositivo.\n2. Entra en Opciones para desarrolladores y activa Depuración ADB.\n3. Vuelve aquí y pulsa Configurar en esta TV.</string>
+    <string name="open_dev_options">Abrir opciones de desarrollador</string>
+    <string name="always_on_vpn_title">VPN siempre activa detectada</string>
+    <string name="always_on_vpn_msg">Fire OS impide configurar desde la TV mientras otra VPN esté como siempre activa. Usa los comandos ADB manuales.</string>
+    <string name="setup_explain_title">Configurar en esta TV</string>
+    <string name="setup_explain_msg">La TV te hará dos preguntas:\n\n1. Solicitud de conexión: pulsa Abajo y luego Aceptar. Es una conexión local breve consigo misma.\n\n2. ¿Permitir depuración USB?: marca Permitir siempre y pulsa Aceptar (no Atrás).</string>
+    <string name="setup_explain_vpn_note">\n\nTu VPN activa se desconectará unos segundos mientras se aplica.</string>
+    <string name="start_btn">Empezar</string>
+    <string name="cancel_btn">Cancelar</string>
+    <string name="close_btn">Cerrar</string>
+    <string name="ok_btn">Entendido</string>
+    <string name="setting_up_progress">Configurando por ADB local…</string>
+    <string name="setup_done_toast">Configuración completada</string>
+    <string name="setup_done_title">¡Configuración completada!</string>
+    <string name="setup_done_msg_fire">Se han concedido los permisos y se ha activado el servicio de Accesibilidad.\n\nYa puedes usar el salvapantallas, el tiempo de espera y los atajos del mando.</string>
+    <string name="setup_incomplete_msg">El túnel ADB terminó, pero el sistema no concedió Ajustes seguros. Reintenta o usa los comandos ADB manuales.</string>
+    <string name="setup_failed_title">No se pudo completar</string>
+    <string name="setup_failed_msg">Error: %1$s\n\nPuedes reintentar o usar los comandos ADB manuales.</string>
+    <string name="show_commands">Ver comandos</string>
+    <string name="manual_commands_title">Comandos ADB manuales</string>
+
+    <string name="fire8_replace_title">Sustituir Ambient Experience por Sofadrop</string>
+    <string name="fire8_replace_desc_on">Lanza el salvapantallas de Sofadrop automáticamente al arrancar Ambient Experience.</string>
+    <string name="fire8_replace_desc_off">Desactivado — Ambient Experience funciona normal.</string>
+    <string name="fire8_replace_help">Fire OS 8 ignora los ajustes del salvapantallas del sistema. Al activarlo, Companion detecta cuando salta Ambient Experience por inactividad y abre el salvapantallas de Sofadrop encima.</string>
+    <string name="need_setup_first_msg">Ejecuta primero la configuración para tener Ajustes seguros, Superposición y Accesibilidad.</string>
+    <string name="need_sofadrop_msg">Instala Sofadrop en esta TV primero.</string>
+
+    <string name="choose_screensaver_title">Salvapantallas del sistema</string>
+    <string name="choose_screensaver_subtitle_none">Sin definir o no accesible</string>
+    <string name="choose_screensaver_help">Elige cualquier salvapantallas DreamService instalado (Sofadrop, Aerial Views, original de la TV, etc.) sin ordenador.</string>
+    <string name="dream_badge_sofadrop">Sofadrop</string>
+    <string name="dream_badge_original">Original de la TV</string>
+    <string name="screensaver_applied_toast">Salvapantallas cambiado a %1$s</string>
+    <string name="screensaver_apply_failed">No se pudo cambiar. Ejecuta primero la configuración.</string>
+    <string name="no_dreams_found">No se encontraron salvapantallas DreamService en esta TV.</string>
+
+    <string name="timeout_title">Tiempo de espera</string>
+    <string name="timeout_minutes_fmt">%1$d minutos</string>
+    <string name="timeout_never">Nunca</string>
+    <string name="timeout_help">Ajusta cuántos minutos espera la TV sin actividad del mando antes de lanzar el salvapantallas.</string>
+    <string name="timeout_applied_toast">Tiempo de espera: %1$d minutos</string>
+    <string name="auto_restore_title">Restaurar tras actualizaciones</string>
+    <string name="auto_restore_desc">Reaplica tu salvapantallas al arrancar si el sistema lo restablece.</string>
+    <string name="auto_restore_help">Comprueba al encender la TV si una actualización del sistema ha cambiado tu salvapantallas y lo restaura automáticamente.</string>
+    <string name="test_screensaver_title">Probar salvapantallas de Sofadrop</string>
+    <string name="test_screensaver_desc">Abre el salvapantallas de Sofadrop al instante.</string>
+    <string name="test_screensaver_help">Lanza ahora mismo el salvapantallas de Sofadrop para comprobar que funciona correctamente.</string>
+
+    <string name="key_open_wallpaper_title">Abrir título del fondo actual</string>
+    <string name="key_open_wallpaper_help">Abre en Sofadrop la película o serie del fondo actual en el launcher. Admite pulsación corta o pulsación larga (0,5 s).</string>
+    <string name="key_start_screensaver_title">Iniciar salvapantallas de Sofadrop</string>
+    <string name="key_start_screensaver_help">Lanza el salvapantallas de Sofadrop en cualquier momento. Puedes usar pulsación corta para una acción y pulsación larga del mismo botón para la otra.</string>
+    <string name="key_not_assigned">Sin asignar</string>
+    <string name="trigger_short">Pulsación corta</string>
+    <string name="trigger_long">Pulsación larga (0,5 s)</string>
+    <string name="scope_launcher">Solo en el launcher</string>
+    <string name="scope_anywhere">En cualquier app</string>
+    <string name="key_action_assign">Asignar botón del mando</string>
+    <string name="key_action_trigger">Modo: %1$s</string>
+    <string name="key_action_scope">Ámbito: %1$s</string>
+    <string name="key_action_clear">Quitar botón</string>
+    <string name="key_action_reset">Restablecer y quitar botón</string>
+    <string name="key_action_reset_desc">Quita el botón asignado y vuelve a pulsación corta · solo en el launcher.</string>
+    <string name="key_reset_toast">Atajo restablecido</string>
+    <string name="capture_key_title">Pulsa un botón del mando</string>
+    <string name="capture_key_msg">Pulsa ahora el botón que quieras asignar.\n\nPulsa Atrás para cancelar.\n\nNota: no se pueden asignar flechas, OK, Atrás, Volumen ni Encendido.</string>
+    <string name="capture_key_msg_fire">Pulsa ahora el botón que quieras asignar.\n\nPulsa Atrás para cancelar.\n\nNota: no se pueden asignar flechas, OK, Atrás, Volumen, Encendido ni los 4 botones de apps de abajo del mando Fire TV (si los pulsas se abrirá esa app).</string>
+    <string name="key_reserved_toast">Ese botón no se puede asignar</string>
+    <string name="key_saved_toast">Asignado: %1$s</string>
+    <string name="key_conflict_cleared_toast">Se quitó la asignación repetida del otro atajo</string>
+    <string name="action_failed_toast">No se pudo abrir Sofadrop</string>
+
+    <string name="update_available_title">Actualización disponible: v%1$s</string>
+    <string name="update_available_desc">Pulsa para ver novedades e instalar directamente desde GitHub.</string>
+    <string name="update_available_help">Descarga la APK oficial de GitHub Releases y abre el instalador de Android para actualizar.</string>
+    <string name="check_updates_title">Buscar actualizaciones</string>
+    <string name="check_updates_desc">Comprueba en GitHub Releases si hay una nueva versión.</string>
+    <string name="check_updates_help">Solo consulta GitHub Releases de rfmarcos/sofadrop-companion. Sin analíticas ni telemetría.</string>
+    <string name="update_checking">Buscando actualizaciones en GitHub…</string>
+    <string name="update_up_to_date">Ya tienes la última versión (v%1$s).</string>
+    <string name="update_found_title">Sofadrop Companion v%1$s</string>
+    <string name="update_no_notes">Sin notas de la versión.</string>
+    <string name="update_install_btn">Descargar e instalar</string>
+    <string name="update_downloading">Descargando actualización…</string>
+    <string name="update_failed_msg">Error al actualizar: %1$s</string>
+    <string name="update_check_failed">Error al comprobar actualizaciones: %1$s</string>
+
+    <string name="diagnostics_title">Diagnóstico y reportar problema</string>
+    <string name="diagnostics_desc">Muestra modelo de TV, permisos, salvapantallas y servicios instalados.</string>
+    <string name="diagnostics_help">Resume toda la información técnica en una sola pantalla para hacer una foto si algo falla. No incluye tu IP ni otras apps.</string>
+    <string name="diagnostics_dialog_title">Diagnóstico del sistema</string>
+
+    <string name="about_title">Acerca de y apoyo</string>
+    <string name="about_desc">Proyecto libre (MIT) · GitHub y Ko-fi.</string>
+    <string name="about_help">Gratis, código abierto y sin rastreo. Incluye el código QR de Ko-fi por si te apetece apoyar el proyecto.</string>
+    <string name="about_dialog_title">Sofadrop Companion</string>
+    <string name="about_dialog_body">Gratis y de código abierto (MIT).\nCódigo fuente: %1$s\nApoyo: %2$s\n\nEl puente ADB local en Fire TV usa código MIT de Stickman (Mohamed Nofal).\nLa vinculación inalámbrica en Google TV usa libadb-android.</string>
+
+    <string name="undo_title">Deshacer configuración y restaurar original</string>
+    <string name="undo_desc">Restaura el salvapantallas original y desactiva el servicio de Accesibilidad.</string>
+    <string name="undo_help">Revierte el salvapantallas, borra los atajos configurados y desactiva el servicio de Accesibilidad de Companion sin tocar otros launchers.</string>
+    <string name="undo_confirm_msg">Se desactivará el servicio de Accesibilidad, se borrarán los atajos y se restaurará el salvapantallas original si estaba guardado.</string>
+    <string name="undo_btn">Deshacer</string>
+    <string name="undo_done_toast">Ajustes restaurados</string>
+
+    <string name="qr_dialog_title">Configurar con el móvil</string>
+    <string name="qr_dialog_steps">1. Escanea el QR con tu móvil (mismo Wi-Fi).\n2. Pulsa Abrir opciones de desarrollador abajo, activa Depuración inalámbrica y entra en Vincular dispositivo con código de vinculación.\n3. Escribe el código de 6 dígitos en el móvil y pulsa Vincular y activar (o Ya vinculado si ya confía).</string>
+    <string name="qr_status_starting">Iniciando página local…</string>
+    <string name="qr_status_ready">Esperando Depuración inalámbrica en la TV…</string>
+    <string name="qr_status_detected_pairing">Puerto de vinculación %1$d detectado</string>
+    <string name="qr_status_detected_connect">Puerto de conexión %1$d detectado</string>
+    <string name="qr_status_busy">Vinculando y concediendo permisos…</string>
+    <string name="qr_status_done">¡Listo! Permisos concedidos.</string>
+    <string name="qr_no_ip_error">No se encontró dirección IP de Wi-Fi o Ethernet en esta TV.</string>
+    <string name="qr_notif_text">Esperando vinculación por QR desde el móvil…</string>
+    <string name="qr_open_dev_btn">Abrir opciones de desarrollador</string>
+    <string name="qr_paired_toast">Configuración de Google TV completada</string>
+
+    <string name="qr_err_port_closed">El puerto %1$d rechazó la conexión. Si estás vinculando, abre «Vincular dispositivo con código» en la TV; si ya vinculaste, revisa el puerto principal.</string>
+    <string name="qr_err_bad_code_or_closed">No se pudo vincular (%1$s). Comprueba el código de 6 dígitos y mantén abierta la ventana del código en la TV.</string>
+    <string name="qr_err_timeout">Tiempo agotado al conectar al puerto %1$d. Comprueba que Depuración inalámbrica sigue activada.</string>
+    <string name="qr_err_paired_no_connect_port">¡TV vinculada! Cierra la ventana del código y pulsa «Ya vinculado → Conceder permisos ahora» (escribe el puerto principal si no se detecta).</string>
+    <string name="qr_err_connect_port_missing">Aún no se detectó el puerto de conexión. Activa Depuración inalámbrica o escribe el puerto principal que ves en pantalla.</string>
+    <string name="qr_status_paired_connect">¡TV vinculada! Cierra el código; listo para conceder permisos.</string>
+    <string name="qr_status_key_ready">Clave guardada · Puerto de conexión %1$d detectado</string>
+
+    <string name="modal_eyebrow_qr">GOOGLE TV · SIN PC</string>
+    <string name="modal_eyebrow_screensaver">SALVAPANTALLAS DEL SISTEMA</string>
+    <string name="modal_eyebrow_timeout">TIEMPO DE ESPERA</string>
+    <string name="modal_eyebrow_remote">ATAJO DEL MANDO</string>
+    <string name="modal_eyebrow_adb">COMANDOS ADB</string>
+    <string name="modal_eyebrow_diagnostics">DIAGNÓSTICO</string>
+    <string name="modal_eyebrow_about">CÓDIGO ABIERTO · MIT</string>
+    <string name="modal_eyebrow_setup">CONFIGURACIÓN TV</string>
+    <string name="modal_eyebrow_maintenance">MANTENIMIENTO</string>
+    <string name="modal_eyebrow_update">ACTUALIZACIÓN</string>
+    <string name="qr_port_connect_label">Conexión</string>
+    <string name="qr_port_pairing_label">Vinculación</string>
+    <string name="qr_port_searching">Buscando…</string>
+    <string name="key_capture_badge">Esperando botón del mando…</string>
+    <string name="key_hint_choose">Elegir</string>
+    <string name="key_hint_accept">Aceptar</string>
+    <string name="key_hint_close">Cerrar</string>
+    <string name="dream_picker_desc">Elige cualquier salvapantallas DreamService instalado en esta TV.</string>
+    <string name="timeout_picker_desc">Minutos sin actividad antes de iniciar el salvapantallas.</string>
+    <string name="key_options_trigger_title">Modo de pulsación</string>
+    <string name="key_options_scope_title">Dónde funciona</string>
+    <string name="key_options_current_fmt">Botón asignado: %1$s</string>
+    <string name="about_version_badge">v%1$s (%2$d)</string>
+    <string name="about_kofi_hint">Escanea para apoyar en Ko-fi</string>
+    <string name="wallpaper_action_update_sofadrop">Instala o actualiza Sofadrop para abrir el título del fondo actual</string>
+
+    <string name="install_unknown_title">Permitir instalar actualizaciones</string>
+    <string name="install_unknown_msg">Activa «Instalar apps desconocidas» para Sofadrop Companion y vuelve a pulsar para instalar la actualización.</string>
+    <string name="install_unknown_btn">Abrir ajustes</string>
+
+    <string name="state_ready">Listo</string>
+    <string name="state_pending">Pendiente</string>
+    <string name="req_badge_setup">Requiere config.</string>
+    <string name="req_badge_a11y">Requiere Accesib.</string>
+    <string name="req_badge_sofadrop">Falta Sofadrop</string>
+    <string name="req_status_ready">✓ Listo para usar</string>
+    <string name="req_status_missing_fmt">Necesita: %1$s</string>
+    <string name="req_item_setup_fire">Paso 1 (Configurar en esta TV)</string>
+    <string name="req_item_setup_google">Paso 1 (Configurar con el móvil o ADB)</string>
+    <string name="req_item_a11y">Servicio de Accesibilidad</string>
+    <string name="req_item_overlay">Permiso de Superposición (Paso 1)</string>
+    <string name="req_item_sofadrop">App Sofadrop instalada</string>
+    <string name="req_locked_title">Falta un requisito</string>
+    <string name="req_locked_msg_fmt">Para usar «%1$s» necesitas:\n\n• %2$s</string>
+    <string name="req_go_setup_btn">Ir a configuración</string>
+    <string name="req_go_a11y_btn">Activar Accesibilidad</string>
+    <string name="req_subtitle_missing_fmt">Bloqueado · Falta: %1$s</string>
+</resources>

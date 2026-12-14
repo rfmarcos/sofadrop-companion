@@ -1,0 +1,235 @@
+<resources>
+    <string name="app_name">Sofadrop Companion</string>
+    <string name="accessibility_service_description">Detects Ambient Experience on Fire OS 8 and maps optional remote shortcut keys for Sofadrop.</string>
+
+    <string name="device_fire_os_8">Fire OS 8</string>
+    <string name="device_fire_os_7">Fire OS 7</string>
+    <string name="device_google_tv">Google TV</string>
+    <string name="device_android_tv">Android TV</string>
+
+    <string name="state_ok">OK</string>
+    <string name="state_missing">Needed</string>
+    <string name="state_off">Off</string>
+    <string name="state_on">On</string>
+    <string name="sofadrop_installed">Installed</string>
+    <string name="sofadrop_missing">Not installed</string>
+
+    <string name="section_setup">Setup</string>
+    <string name="section_screensaver">Screensaver</string>
+    <string name="section_remote">Remote shortcuts</string>
+    <string name="section_info">Updates &amp; Info</string>
+    <string name="section_maintenance">Maintenance</string>
+
+    <string name="panel_status_title">System status</string>
+    <string name="label_secure_settings">Secure settings</string>
+    <string name="label_overlay">Overlay permission</string>
+    <string name="label_accessibility">Accessibility service</string>
+    <string name="label_sofadrop">Sofadrop app</string>
+    <string name="panel_screensaver_label">Active screensaver</string>
+    <string name="panel_active_ambient_replace">Sofadrop (replacing Ambient)</string>
+    <string name="panel_default_context_title">Sofadrop Companion</string>
+    <string name="panel_default_context_desc">Configure your TV screensaver without a computer and bind remote keys to Sofadrop actions.</string>
+    <string name="footer_version_fmt">v%1$s  ·  %2$s</string>
+    <string name="footer_up_to_date">Open source (MIT)</string>
+    <string name="footer_update_ready">Update %1$s ready</string>
+
+    <string name="setup_on_tv_title">1. Set up on this TV (no PC)</string>
+    <string name="setup_on_tv_desc_ready">Already set up. Select to re-apply permissions.</string>
+    <string name="setup_on_tv_desc_pending">Unlocks screensaver, idle delay, and remote shortcuts in one step.</string>
+    <string name="setup_on_tv_help">Runs a brief private loopback ADB session inside your Fire TV to grant Secure settings, Overlay, and enable Accessibility without a computer.</string>
+
+    <string name="setup_qr_title">1. Set up with your phone (no PC)</string>
+    <string name="setup_qr_desc_ready">Already set up. Select to re-pair or re-apply permissions.</string>
+    <string name="setup_qr_desc_pending">Grants permissions and enables Accessibility by scanning a QR code.</string>
+    <string name="setup_qr_help">Starts a local setup page and scans mDNS for your TV\'s Wireless Debugging ports. Enter the 6-digit pairing code on your phone, or tap Already paired if your TV already trusts this app.</string>
+
+    <string name="setup_manual_adb_title">Manual ADB commands (fallback)</string>
+    <string name="setup_manual_adb_desc_google">Alternative if QR pairing is blocked by your router or VPN.</string>
+    <string name="setup_manual_adb_desc_fire">Fallback if an always-on VPN blocks on-TV setup.</string>
+    <string name="setup_manual_adb_help">Shows the exact ADB commands pre-filled with your TV\'s local IP address for Windows, Mac, Linux, or Termux.</string>
+
+    <string name="setup_android_tv_picker_title">Open TV screensaver settings</string>
+    <string name="setup_android_tv_picker_desc">Choose Sofadrop or another screensaver directly in Android TV settings.</string>
+    <string name="setup_android_tv_picker_help">Classic Android TV lets you select any installed DreamService screensaver directly in system settings without ADB.</string>
+
+    <string name="setup_accessibility_title">Accessibility service</string>
+    <string name="setup_accessibility_desc_on">On — ready for remote shortcuts and Ambient replacement.</string>
+    <string name="setup_accessibility_desc_off">Required for remote shortcuts (and Ambient replacement on Fire OS 8).</string>
+    <string name="setup_accessibility_help">Monitors only window changes (to detect your launcher or Fire OS 8 Ambient Experience) and filtered remote key shortcuts. Never reads screen text.</string>
+
+    <string name="adb_off_title">Turn on ADB debugging first</string>
+    <string name="adb_off_msg">1. Open Settings &gt; My Fire TV &gt; About and select your device name 7 times.\n2. Open Developer options and turn on ADB debugging.\n3. Return here and select Set up on this TV again.</string>
+    <string name="open_dev_options">Open Developer options</string>
+    <string name="always_on_vpn_title">Always-on VPN is active</string>
+    <string name="always_on_vpn_msg">Fire OS blocks on-TV setup while another VPN is set as always-on. Use the manual ADB commands instead.</string>
+    <string name="setup_explain_title">Set up on this TV</string>
+    <string name="setup_explain_msg">Your TV will show two prompts:\n\n1. Connection request: press Down, then select OK. This only creates a short local loopback to the TV itself.\n\n2. Allow USB debugging?: tick Always allow, then select OK (not Back).</string>
+    <string name="setup_explain_vpn_note">\n\nYour active VPN will briefly disconnect while setup runs.</string>
+    <string name="start_btn">Start</string>
+    <string name="cancel_btn">Cancel</string>
+    <string name="close_btn">Close</string>
+    <string name="ok_btn">Got it</string>
+    <string name="setting_up_progress">Setting up via local ADB…</string>
+    <string name="setup_done_toast">Setup completed</string>
+    <string name="setup_done_title">Setup completed!</string>
+    <string name="setup_done_msg_fire">Permissions were granted and Accessibility is now enabled.\n\nYou can now use the screensaver, idle delay, and remote shortcuts.</string>
+    <string name="setup_incomplete_msg">The ADB session finished, but WRITE_SECURE_SETTINGS was not granted. Retry or use the manual ADB commands.</string>
+    <string name="setup_failed_title">Setup did not complete</string>
+    <string name="setup_failed_msg">Error: %1$s\n\nYou can retry or use the manual ADB commands.</string>
+    <string name="show_commands">Show commands</string>
+    <string name="manual_commands_title">Manual ADB commands</string>
+
+    <string name="fire8_replace_title">Replace Ambient Experience with Sofadrop</string>
+    <string name="fire8_replace_desc_on">Launches Sofadrop\'s screensaver automatically when Ambient Experience starts.</string>
+    <string name="fire8_replace_desc_off">Off — Ambient Experience runs as normal.</string>
+    <string name="fire8_replace_help">Fire OS 8 ignores system screensaver settings. When enabled, Companion watches for Ambient Experience launching on idle and opens Sofadrop\'s screensaver cleanly on top.</string>
+    <string name="need_setup_first_msg">Run Setup first so WRITE_SECURE_SETTINGS, Overlay, and Accessibility are granted.</string>
+    <string name="need_sofadrop_msg">Install Sofadrop on this TV first.</string>
+
+    <string name="choose_screensaver_title">System screensaver</string>
+    <string name="choose_screensaver_subtitle_none">Not set or unreadable</string>
+    <string name="choose_screensaver_help">Pick any installed DreamService screensaver (Sofadrop, Aerial Views, original TV backdrop, etc.) without a computer.</string>
+    <string name="dream_badge_sofadrop">Sofadrop</string>
+    <string name="dream_badge_original">Original TV</string>
+    <string name="screensaver_applied_toast">Screensaver set to %1$s</string>
+    <string name="screensaver_apply_failed">Could not change screensaver. Run Setup first.</string>
+    <string name="no_dreams_found">No DreamService screensavers found on this TV.</string>
+
+    <string name="timeout_title">Screensaver idle delay</string>
+    <string name="timeout_minutes_fmt">%1$d minutes</string>
+    <string name="timeout_never">Never</string>
+    <string name="timeout_help">Changes how long the TV waits without remote input before starting the screensaver.</string>
+    <string name="timeout_applied_toast">Idle delay set to %1$d minutes</string>
+    <string name="auto_restore_title">Restore after TV updates</string>
+    <string name="auto_restore_desc">Re-applies your chosen screensaver at boot if the system resets it.</string>
+    <string name="auto_restore_help">Checks at boot whether a system update reverted your screensaver and restores your chosen one automatically.</string>
+    <string name="test_screensaver_title">Test Sofadrop screensaver now</string>
+    <string name="test_screensaver_desc">Launches Sofadrop\'s screensaver immediately.</string>
+    <string name="test_screensaver_help">Starts Sofadrop\'s full-screen screensaver right away so you can verify it works.</string>
+
+    <string name="key_open_wallpaper_title">Open current wallpaper\'s title</string>
+    <string name="key_open_wallpaper_help">Opens the movie or show currently displayed as your launcher wallpaper in Sofadrop. Supports Short press or Long press (0.5 s).</string>
+    <string name="key_start_screensaver_title">Start Sofadrop screensaver</string>
+    <string name="key_start_screensaver_help">Launches Sofadrop\'s screensaver anytime with a remote button. You can bind Short press to one action and Long press of the same button to the other.</string>
+    <string name="key_not_assigned">Not assigned</string>
+    <string name="trigger_short">Short press</string>
+    <string name="trigger_long">Long press (0.5 s)</string>
+    <string name="scope_launcher">Launcher only</string>
+    <string name="scope_anywhere">Anywhere</string>
+    <string name="key_action_assign">Assign remote button</string>
+    <string name="key_action_trigger">Trigger: %1$s</string>
+    <string name="key_action_scope">Scope: %1$s</string>
+    <string name="key_action_clear">Clear button</string>
+    <string name="key_action_reset">Reset &amp; clear button</string>
+    <string name="key_action_reset_desc">Clears the button and restores Short press · Launcher only.</string>
+    <string name="key_reset_toast">Shortcut reset</string>
+    <string name="capture_key_title">Press a remote button</string>
+    <string name="capture_key_msg">Press the remote button you want to assign now.\n\nPress Back to cancel.\n\nNote: Navigation, Back, Volume, and Power cannot be assigned.</string>
+    <string name="capture_key_msg_fire">Press the remote button you want to assign now.\n\nPress Back to cancel.\n\nNote: Navigation, Back, Volume, Power, and the 4 app shortcut buttons at the bottom of the Fire TV remote cannot be assigned (pressing them opens that app).</string>
+    <string name="key_reserved_toast">That button cannot be assigned</string>
+    <string name="key_saved_toast">Assigned %1$s</string>
+    <string name="key_conflict_cleared_toast">Cleared conflicting binding from the other shortcut</string>
+    <string name="action_failed_toast">Could not launch Sofadrop</string>
+
+    <string name="update_available_title">Update available: v%1$s</string>
+    <string name="update_available_desc">Select to view release notes and install directly from GitHub.</string>
+    <string name="update_available_help">Downloads the signed release APK from GitHub and hands it to Android\'s package installer.</string>
+    <string name="check_updates_title">Check for updates</string>
+    <string name="check_updates_desc">Checks GitHub releases for a newer version of Sofadrop Companion.</string>
+    <string name="check_updates_help">Connects only to GitHub Releases for rfmarcos/sofadrop-companion. No analytics or tracking.</string>
+    <string name="update_checking">Checking GitHub for updates…</string>
+    <string name="update_up_to_date">You are on the latest version (v%1$s).</string>
+    <string name="update_found_title">Sofadrop Companion v%1$s</string>
+    <string name="update_no_notes">No release notes provided.</string>
+    <string name="update_install_btn">Download &amp; Install</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_failed_msg">Update failed: %1$s</string>
+    <string name="update_check_failed">Update check failed: %1$s</string>
+
+    <string name="diagnostics_title">Diagnostics &amp; Report a problem</string>
+    <string name="diagnostics_desc">View TV model, permissions, screensaver settings, and installed DreamServices.</string>
+    <string name="diagnostics_help">Displays a single-screen status snapshot you can photograph if something doesn\'t work. Leaves out your IP address and unrelated apps.</string>
+    <string name="diagnostics_dialog_title">System Diagnostics</string>
+
+    <string name="about_title">About &amp; Support</string>
+    <string name="about_desc">MIT open-source project · GitHub &amp; Ko-fi.</string>
+    <string name="about_help">Free, open source, and zero tracking. Includes the Ko-fi QR code if you\'d like to support development.</string>
+    <string name="about_dialog_title">Sofadrop Companion</string>
+    <string name="about_dialog_body">Free and open source (MIT).\nSource: %1$s\nSupport: %2$s\n\nFire TV self-ADB bridge uses MIT code from Stickman by Mohamed Nofal.\nGoogle TV wireless pairing uses libadb-android (GPLv3/Apache-compatible wrapper).</string>
+
+    <string name="undo_title">Undo setup &amp; restore original settings</string>
+    <string name="undo_desc">Restores the original screensaver and turns off Companion\'s Accessibility service.</string>
+    <string name="undo_help">Cleanly reverts screensaver changes, clears mapped buttons, and disables Companion\'s Accessibility service while keeping other launchers untouched.</string>
+    <string name="undo_confirm_msg">This will disable Sofadrop Companion\'s Accessibility service, clear shortcuts, and restore the original screensaver if saved.</string>
+    <string name="undo_btn">Undo setup</string>
+    <string name="undo_done_toast">Settings restored</string>
+
+    <string name="qr_dialog_title">Set up with your phone</string>
+    <string name="qr_dialog_steps">1. Scan the QR code with your phone (same Wi-Fi).\n2. Select Open Developer options below, turn on Wireless debugging, and open Pair device with pairing code.\n3. Enter the 6-digit code on your phone and tap Pair &amp; Activate (or Already paired if already trusted).</string>
+    <string name="qr_status_starting">Starting local setup page…</string>
+    <string name="qr_status_ready">Waiting for Wireless debugging on TV…</string>
+    <string name="qr_status_detected_pairing">Pairing port %1$d ready</string>
+    <string name="qr_status_detected_connect">Connection port %1$d ready</string>
+    <string name="qr_status_busy">Pairing and granting permissions…</string>
+    <string name="qr_status_done">Done! Permissions granted.</string>
+    <string name="qr_no_ip_error">No local Wi-Fi or Ethernet IP address found on this TV.</string>
+    <string name="qr_notif_text">Waiting for phone QR pairing…</string>
+    <string name="qr_open_dev_btn">Open Developer options</string>
+    <string name="qr_paired_toast">Google TV setup completed</string>
+
+    <string name="qr_err_port_closed">Port %1$d refused connection. Open \'Pair device with pairing code\' on the TV for pairing, or check the main Wireless debugging port.</string>
+    <string name="qr_err_bad_code_or_closed">Pairing failed (%1$s). Check the 6-digit code and keep the pairing window open on the TV.</string>
+    <string name="qr_err_timeout">Timed out reaching port %1$d. Make sure Wireless debugging is still on.</string>
+    <string name="qr_err_paired_no_connect_port">TV paired! Close the pairing code window, then tap \'Already paired → Grant permissions now\' (enter the main Wireless debugging port if not detected).</string>
+    <string name="qr_err_connect_port_missing">Connection port not detected yet. Turn on Wireless debugging or enter the main port shown on screen.</string>
+    <string name="qr_status_paired_connect">TV paired! Close the code popup; ready to grant permissions.</string>
+    <string name="qr_status_key_ready">Saved key found · Connection port %1$d ready</string>
+
+    <string name="modal_eyebrow_qr">GOOGLE TV · NO PC</string>
+    <string name="modal_eyebrow_screensaver">SYSTEM SCREENSAVER</string>
+    <string name="modal_eyebrow_timeout">IDLE DELAY</string>
+    <string name="modal_eyebrow_remote">REMOTE SHORTCUT</string>
+    <string name="modal_eyebrow_adb">ADB COMMANDS</string>
+    <string name="modal_eyebrow_diagnostics">SYSTEM DIAGNOSTICS</string>
+    <string name="modal_eyebrow_about">OPEN SOURCE · MIT</string>
+    <string name="modal_eyebrow_setup">TV SETUP</string>
+    <string name="modal_eyebrow_maintenance">MAINTENANCE</string>
+    <string name="modal_eyebrow_update">APP UPDATE</string>
+    <string name="qr_port_connect_label">Connection</string>
+    <string name="qr_port_pairing_label">Pairing</string>
+    <string name="qr_port_searching">Searching…</string>
+    <string name="key_capture_badge">Listening for remote…</string>
+    <string name="key_hint_choose">Choose</string>
+    <string name="key_hint_accept">Accept</string>
+    <string name="key_hint_close">Close</string>
+    <string name="dream_picker_desc">Choose any installed DreamService screensaver.</string>
+    <string name="timeout_picker_desc">Idle time before starting the screensaver.</string>
+    <string name="key_options_trigger_title">Trigger mode</string>
+    <string name="key_options_scope_title">Where it works</string>
+    <string name="key_options_current_fmt">Assigned button: %1$s</string>
+    <string name="about_version_badge">v%1$s (%2$d)</string>
+    <string name="about_kofi_hint">Scan to support on Ko-fi</string>
+    <string name="wallpaper_action_update_sofadrop">Install or update Sofadrop to open the current wallpaper\'s title</string>
+
+    <string name="install_unknown_title">Allow app updates</string>
+    <string name="install_unknown_msg">Enable \'Install unknown apps\' for Sofadrop Companion, then select update again.</string>
+    <string name="install_unknown_btn">Open settings</string>
+
+    <string name="state_ready">Ready</string>
+    <string name="state_pending">Pending</string>
+    <string name="req_badge_setup">Setup needed</string>
+    <string name="req_badge_a11y">Needs Access.</string>
+    <string name="req_badge_sofadrop">Needs Sofadrop</string>
+    <string name="req_status_ready">✓ Ready to use</string>
+    <string name="req_status_missing_fmt">Requires: %1$s</string>
+    <string name="req_item_setup_fire">Step 1 (Set up on this TV)</string>
+    <string name="req_item_setup_google">Step 1 (Set up with phone or ADB)</string>
+    <string name="req_item_a11y">Accessibility service</string>
+    <string name="req_item_overlay">Overlay permission (Step 1)</string>
+    <string name="req_item_sofadrop">Sofadrop app installed</string>
+    <string name="req_locked_title">Prerequisite needed</string>
+    <string name="req_locked_msg_fmt">To use \'%1$s\', you need:\n\n• %2$s</string>
+    <string name="req_go_setup_btn">Go to setup</string>
+    <string name="req_go_a11y_btn">Enable Accessibility</string>
+    <string name="req_subtitle_missing_fmt">Locked · Missing: %1$s</string>
+</resources>
