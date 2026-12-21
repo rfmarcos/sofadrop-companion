@@ -293,11 +293,20 @@ object TvDialogs {
         card.addView(descView)
 
         val maxScrollH = (context.resources.displayMetrics.heightPixels * 0.48f).toInt().coerceAtLeast(dp(200f))
-        val scroll = ScrollView(context).apply {
+        card.clipChildren = true
+        card.clipToPadding = true
+        val scroll = object : ScrollView(context) {
+            override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                val capped = MeasureSpec.makeMeasureSpec(maxScrollH, MeasureSpec.AT_MOST)
+                super.onMeasure(widthMeasureSpec, capped)
+            }
+        }.apply {
             isVerticalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
             clipToPadding = true
             clipChildren = true
+            outlineProvider = android.view.ViewOutlineProvider.BOUNDS
+            clipToOutline = true
         }
         val listBox = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL

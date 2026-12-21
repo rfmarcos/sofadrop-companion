@@ -119,7 +119,7 @@ object UiKit {
         var parent = view.parent
         while (parent is ViewGroup) {
             if (parent is ScrollView || parent is HorizontalScrollView) {
-                parent.clipToPadding = false
+                if (!parent.clipToOutline) parent.clipToPadding = false
                 break
             }
             parent.clipChildren = false
