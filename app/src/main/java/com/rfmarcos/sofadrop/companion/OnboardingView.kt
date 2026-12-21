@@ -84,7 +84,7 @@ class OnboardingView(
 
         contentHost = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(56f), dp(36f), dp(56f), dp(36f))
+            setPadding(dp(44f), dp(36f), dp(44f), dp(36f))
             clipChildren = false
             clipToPadding = false
         }
@@ -172,6 +172,7 @@ class OnboardingView(
         val header = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12f), 0, dp(12f), 0)
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -209,6 +210,7 @@ class OnboardingView(
         footerRow = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12f), 0, dp(12f), 0)
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -367,14 +369,14 @@ class OnboardingView(
             isFillViewport = true
             isVerticalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
-            clipChildren = false
-            clipToPadding = false
-            setPadding(0, 0, 0, dp(16f))
+            clipChildren = true
+            clipToPadding = true
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 50f)
         }
         val left = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12f), dp(10f), dp(12f), dp(20f))
             clipChildren = false
             clipToPadding = false
         }

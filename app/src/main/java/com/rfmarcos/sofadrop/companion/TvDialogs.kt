@@ -292,18 +292,18 @@ object TvDialogs {
         }
         card.addView(descView)
 
-        val maxScrollH = (context.resources.displayMetrics.heightPixels * 0.50f).toInt().coerceAtLeast(dp(220f))
+        val maxScrollH = (context.resources.displayMetrics.heightPixels * 0.48f).toInt().coerceAtLeast(dp(200f))
         val scroll = ScrollView(context).apply {
             isVerticalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
-            clipToPadding = false
-            clipChildren = false
+            clipToPadding = true
+            clipChildren = true
         }
         val listBox = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             clipChildren = false
             clipToPadding = false
-            setPadding(dp(6f), dp(4f), dp(6f), dp(6f))
+            setPadding(dp(10f), dp(6f), dp(10f), dp(10f))
         }
         scroll.addView(listBox, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT,
