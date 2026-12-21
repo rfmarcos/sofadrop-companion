@@ -31,6 +31,8 @@
     <string name="panel_default_context_desc">Configura el salvapantallas de tu TV sin ordenador y asigna botones del mando a acciones de Sofadrop.</string>
     <string name="footer_version_fmt">v%1$s  ·  %2$s</string>
     <string name="footer_up_to_date">Código abierto (MIT)</string>
+    <string name="hint_select">Seleccionar</string>
+    <string name="hint_exit">Salir</string>
     <string name="footer_update_ready">Actualización %1$s</string>
 
     <string name="setup_on_tv_title">1. Configurar en esta TV (sin PC)</string>
@@ -232,4 +234,113 @@
     <string name="req_go_setup_btn">Ir a configuración</string>
     <string name="req_go_a11y_btn">Activar Accesibilidad</string>
     <string name="req_subtitle_missing_fmt">Bloqueado · Falta: %1$s</string>
+
+    <string name="run_setup_wizard_title">Abrir asistente de configuración</string>
+    <string name="run_setup_wizard_desc">Repasa la configuración paso a paso de nuevo.</string>
+    <string name="run_setup_wizard_help">Vuelve a abrir la configuración guiada con detección del dispositivo, selección de funciones y ayuda de conexión.</string>
+
+    <string name="onb_step_1">Qué configurar</string>
+    <string name="onb_step_2">Conectar</string>
+    <string name="onb_step_3">Finalizar</string>
+    <string name="onb_back_key">ATRÁS</string>
+    <string name="onb_prev_step">Paso anterior</string>
+    <string name="onb_skip">Omitir</string>
+
+    <string name="onb_welcome_title">Tu TV, lista para Sofadrop.</string>
+    <string name="onb_welcome_subtitle_fire_os_8">Configura Sofadrop Companion en tu Fire TV en un par de toques. Sin ordenador.</string>
+    <string name="onb_welcome_subtitle_fire_os_7">Configura Sofadrop Companion en tu Fire TV en un par de toques. Sin ordenador.</string>
+    <string name="onb_welcome_subtitle_google_tv">Vincula tu Google TV con el móvil y deja que Companion haga el resto. Sin ordenador.</string>
+    <string name="onb_welcome_subtitle_android_tv">Elige Sofadrop como salvapantallas en Android TV en unos pasos rápidos.</string>
+    <string name="onb_get_started">Empezar</string>
+    <string name="onb_skip_for_now">Omitir por ahora</string>
+    <string name="onb_welcome_card_eyebrow">Este dispositivo</string>
+    <string name="onb_welcome_point_fire8_1">Sustituye Ambient Experience por el salvapantallas de Sofadrop</string>
+    <string name="onb_welcome_point_fire8_2">Ajusta el tiempo de inactividad y lo deja todo listo</string>
+    <string name="onb_welcome_point_fire8_3">Atajos del mando opcionales con Accesibilidad</string>
+    <string name="onb_welcome_point_fire7_1">Pone Sofadrop como salvapantallas de tu Fire TV</string>
+    <string name="onb_welcome_point_fire7_2">Lo restaura automáticamente tras actualizaciones del sistema</string>
+    <string name="onb_welcome_point_fire7_3">Atajos del mando opcionales con Accesibilidad</string>
+    <string name="onb_welcome_point_google_1">Se vincula con tu móvil sin ordenador</string>
+    <string name="onb_welcome_point_google_2">Concede Ajustes seguros y activa Accesibilidad</string>
+    <string name="onb_welcome_point_google_3">Pone Sofadrop como salvapantallas</string>
+    <string name="onb_welcome_point_android_1">Abre los ajustes de salvapantallas de tu TV</string>
+    <string name="onb_welcome_point_android_2">Comprueba que Sofadrop está seleccionado</string>
+    <string name="onb_welcome_point_android_3">Atajos del mando opcionales con Accesibilidad</string>
+
+    <string name="onb_choose_title">Qué configurar</string>
+    <string name="onb_choose_subtitle">Elige lo que Companion debe configurar ahora. Puedes cambiarlo más tarde desde el panel.</string>
+    <string name="onb_choose_card_eyebrow">Paso 1 · Qué configurar</string>
+    <string name="onb_feature_screensaver">Salvapantallas de Sofadrop</string>
+    <string name="onb_feature_auto_restore">Restaurar tras actualizaciones</string>
+    <string name="onb_feature_auto_restore_sub">Recupera Sofadrop si una actualización de la TV restablece el salvapantallas.</string>
+    <string name="onb_feature_shortcuts">Atajos del mando</string>
+    <string name="onb_feature_shortcuts_sub">Activa Accesibilidad para asignar botones del mando a acciones de Sofadrop.</string>
+    <string name="onb_feature_screensaver_card_desc">Pone Sofadrop como salvapantallas (o sustituye Ambient Experience en Fire OS 8) para que tus fondos aparezcan cuando la TV está inactiva.</string>
+    <string name="onb_feature_auto_restore_card_desc">Al encender, Companion comprueba si una actualización del sistema restableció tu salvapantallas y vuelve a poner Sofadrop automáticamente.</string>
+    <string name="onb_feature_shortcuts_card_desc">Activa el servicio de Accesibilidad para que puedas asignar botones del mando y abrir el título del fondo actual o iniciar el salvapantallas.</string>
+    <string name="onb_continue">Continuar</string>
+
+    <string name="onb_fire_card_eyebrow">En esta TV</string>
+    <string name="onb_fire_connect_title">Confirma en esta TV</string>
+    <string name="onb_fire_connect_body">La TV mostrará un aviso del sistema: <b>¿Permitir depuración USB?</b>\n\nMarca <b>Permitir siempre desde este ordenador</b> y pulsa <b>Aceptar</b> (no Atrás). Puede aparecer antes una solicitud de conexión: pulsa Abajo y luego Aceptar.</string>
+    <string name="onb_fire_connect_note">El mensaje menciona un ordenador. Es el propio Sofadrop Companion, en esta TV.</string>
+    <string name="onb_phone_or_computer">Móvil u ordenador</string>
+    <string name="onb_fire_illustration_caption">Aviso del sistema · Marca «Permitir siempre» y pulsa Aceptar</string>
+
+    <string name="onb_google_card_eyebrow">Vincula con tu móvil</string>
+    <string name="onb_google_connect_title">Vincula con tu móvil</string>
+    <string name="onb_google_connect_steps">1. Escanea el código QR con tu móvil (mismo Wi-Fi).\n2. Abre Ajustes → Depuración inalámbrica → Emparejar con código.\n3. Introduce el código de 6 dígitos en el móvil.</string>
+    <string name="onb_open_wireless_debugging">Abrir Depuración inalámbrica</string>
+    <string name="onb_retry_qr">Reintentar QR</string>
+    <string name="onb_google_qr_hint">Escanea con la cámara o el navegador del móvil</string>
+
+    <string name="onb_android_card_eyebrow">En tu TV</string>
+    <string name="onb_android_connect_title">Elige Sofadrop como salvapantallas</string>
+    <string name="onb_android_connect_body">Abre los ajustes de salvapantallas de tu TV y elige Sofadrop en la lista. Solo tarda un momento.</string>
+    <string name="onb_open_screensaver_settings">Abrir ajustes de salvapantallas</string>
+    <string name="onb_already_selected">Ya está seleccionado</string>
+    <string name="onb_android_route_settings">Ajustes</string>
+    <string name="onb_android_route_screensaver">Salvapantallas</string>
+    <string name="onb_android_route_sofadrop">Sofadrop</string>
+    <string name="onb_android_caption">Los ajustes del salvapantallas están en el menú del sistema de tu TV.</string>
+
+    <string name="onb_finish_card_eyebrow">Finalizar</string>
+    <string name="onb_applying_title">Configurando…</string>
+    <string name="onb_applying_subtitle">Mantén la TV encendida mientras Companion termina.</string>
+    <string name="onb_applying_card_title">Trabajando en ello…</string>
+    <string name="onb_applying_card_desc">Sigue los avisos de la TV si aparece alguno.</string>
+    <string name="onb_done_title">Todo listo</string>
+    <string name="onb_done_subtitle">Puedes cambiar todo esto más adelante desde el panel.</string>
+    <string name="onb_done_subtitle_warn">Casi listo — algunos pasos aún necesitan tu atención.</string>
+    <string name="onb_done_recovery_note">Algunos pasos no se concedieron. Puedes reintentarlos en cualquier momento desde el panel.</string>
+    <string name="onb_open_dashboard">Abrir panel</string>
+    <string name="onb_test_screensaver">Probar salvapantallas</string>
+    <string name="onb_done_card_title">Listo</string>
+    <string name="onb_done_card_title_warn">Requiere atención</string>
+    <string name="onb_done_card_desc">Sofadrop Companion está configurado.</string>
+    <string name="onb_done_card_desc_warn">Puedes completar los pasos restantes desde el panel.</string>
+
+    <string name="onb_cancelled_card_eyebrow">Cancelado</string>
+    <string name="onb_cancelled_title">No se cambió nada</string>
+    <string name="onb_cancelled_body">La configuración se detuvo antes de aplicar ningún cambio. Puedes reintentar o usar los comandos ADB manuales.</string>
+    <string name="onb_cancelled_vpn_denied">No se concedió el permiso de VPN, así que la configuración no se ejecutó. No se cambió nada.</string>
+    <string name="onb_cancelled_error_fmt">Configuración detenida: %1$s. No se cambió nada.</string>
+    <string name="onb_error_vpn_busy">Ya hay otra sesión de configuración en curso</string>
+    <string name="onb_try_again">Reintentar</string>
+    <string name="onb_not_now">Ahora no</string>
+    <string name="onb_cancelled_card_title">Sin cambios</string>
+    <string name="onb_cancelled_card_desc">Los ajustes de tu TV siguen exactamente igual.</string>
+
+    <string name="onb_item_local_adb">Sesión ADB local</string>
+    <string name="onb_item_secure_settings">Ajustes seguros</string>
+    <string name="onb_item_overlay">Permiso de superposición</string>
+    <string name="onb_item_accessibility">Servicio de accesibilidad</string>
+    <string name="onb_item_phone_paired">Móvil vinculado</string>
+    <string name="onb_item_screensaver">Salvapantallas de Sofadrop</string>
+    <string name="onb_item_fire8_ambient">Sustituir Ambient Experience</string>
+    <string name="onb_item_auto_restore">Restaurar tras actualizaciones</string>
+    <string name="onb_item_shortcuts">Atajos del mando</string>
+    <string name="onb_item_screensaver_selected">Salvapantallas seleccionado</string>
+    <string name="onb_item_warning_badge">Revisar</string>
+    <string name="onb_item_failed_badge">Error</string>
 </resources>

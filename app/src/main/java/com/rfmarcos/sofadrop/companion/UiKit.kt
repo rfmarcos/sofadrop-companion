@@ -43,6 +43,11 @@ object UiKit {
     fun dp(context: Context, value: Float): Int =
         (value * context.resources.displayMetrics.density).roundToInt()
 
+    fun screenBackground(context: Context): GradientDrawable = GradientDrawable(
+        GradientDrawable.Orientation.TOP_BOTTOM,
+        intArrayOf(0xFF141925.toInt(), BG_ROOT),
+    )
+
     fun dpF(context: Context, value: Float): Float =
         value * context.resources.displayMetrics.density
 
@@ -152,12 +157,12 @@ object UiKit {
         val restingBg = if (primary) {
             gradientRect(context, CORAL_START, CORAL_END, 12f)
         } else {
-            roundedRect(context, BG_ROW, 12f, BORDER_SUBTLE, 1f)
+            roundedRect(context, BG_ROW, 12f, 0x33FFFFFF, 1f)
         }
         val focusedBg = if (primary) {
-            roundedRect(context, Color.WHITE, 12f, CORAL_START, 2f)
+            gradientRect(context, CORAL_START, CORAL_END, 12f, Color.WHITE, 2.5f)
         } else {
-            roundedRect(context, Color.WHITE, 12f)
+            roundedRect(context, 0xFF263044.toInt(), 12f, Color.WHITE, 2f)
         }
         return TextView(context).apply {
             this.tag = tag
@@ -170,9 +175,7 @@ object UiKit {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
             setPadding(dp(context, 18f), dp(context, 10f), dp(context, 18f), dp(context, 10f))
-            applyTvFocus(this, restingBg, focusedBg, scale = 1.04f) { focused ->
-                setTextColor(if (focused) INK else Color.WHITE)
-            }
+            applyTvFocus(this, restingBg, focusedBg, scale = 1.04f)
             setOnClickListener { onClick() }
         }
     }

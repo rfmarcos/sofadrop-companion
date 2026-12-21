@@ -12,6 +12,8 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -38,9 +40,21 @@ class MainActivity : AppCompatActivity() {
     private var checkedUpdatesOnLaunch = false
     private var qrDoneHandled = false
 
+    private lateinit var rootFrame: FrameLayout
+    private lateinit var dashboardView: View
+    private var onboardingView: OnboardingView? = null
+    private var pendingOnboardingChoices: OnboardingChoices? = null
+    private var onboardingQrActive = false
+    private var onboardingQrDoneHandled = false
+
     private val vpnLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val onboardingChoices = pendingOnboardingChoices
+        pendingOnboardingChoices = null
         if (result.resultCode == RESULT_OK) {
-            runVpnAdbSetup()
+            if (onboardingChoices != null) runOnboardingVpnAdbSetup(onboardingChoices)
+            else runVpnAdbSetup()
+        } else if (onboardingChoices != null) {
+            showOnboardingCancelled(getString(R.string.onb_cancelled_vpn_denied))
         } else if (SetupManager.hasAlwaysOnVpn(this)) {
             showAlwaysOnVpnDialog()
         }
@@ -52,11 +66,47 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        mode = DeviceMode.detect(this)
+        val previewMode = if (BuildConfig.DEBUG) {
+            parsePreviewMode(intent.getStringExtra(EXTRA_ONBOARDING_PREVIEW_MODE))
+        } else {
+            null
+        }
+        mode = previewMode ?: DeviceMode.detect(this)
 
+        rootFrame = FrameLayout(this).apply { background = UiKit.screenBackground(this@MainActivity) }
+        dashboardView = buildDashboard()
+        rootFrame.addView(
+            dashboardView,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            ),
+        )
+        setContentView(rootFrame)
+
+        val forced = BuildConfig.DEBUG && intent.getBooleanExtra(EXTRA_ONBOARDING_FORCE, false)
+        val previewStep = if (forced && BuildConfig.DEBUG) {
+            parsePreviewStep(intent.getStringExtra(EXTRA_ONBOARDING_PREVIEW_STEP))
+        } else {
+            null
+        }
+        val shouldShow = forced || OnboardingState.shouldShowOnboarding(
+            onboardingDone = Prefs.isOnboardingDone(this),
+            mode = mode,
+            alreadyConfigured = isAlreadyConfigured(),
+        )
+        if (shouldShow) {
+            showOnboarding(
+                initialStep = previewStep ?: OnboardingStep.WELCOME,
+                preview = forced,
+            )
+        }
+    }
+
+    private fun buildDashboard(): View {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setBackgroundColor(UiKit.BG_ROOT)
+            background = UiKit.screenBackground(this@MainActivity)
             clipChildren = false
             clipToPadding = false
         }
@@ -73,7 +123,7 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             clipChildren = false
             clipToPadding = false
-            setPadding(dp(38f), dp(26f), dp(28f), dp(34f))
+            setPadding(dp(48f), dp(32f), dp(16f), dp(32f))
         }
         leftScroll.addView(rootList)
 
@@ -82,8 +132,16 @@ class MainActivity : AppCompatActivity() {
 
         root.addView(leftScroll)
         root.addView(sidePanel)
-        setContentView(root)
+        return root
     }
+
+    private fun isAlreadyConfigured(): Boolean =
+        SetupManager.hasWriteSecureSettings(this) ||
+            !Prefs.getSelectedScreensaver(this).isNullOrBlank() ||
+            Prefs.getKeyOpenWallpaper(this) > 0 ||
+            Prefs.getKeyStartScreensaver(this) > 0 ||
+            Prefs.isFireOs8ReplaceAmbient(this) ||
+            ScreensaverManager.currentScreensaver(this)?.let { ScreensaverManager.isSofadropComponent(it) } == true
 
     override fun onStart() {
         super.onStart()
@@ -133,23 +191,37 @@ class MainActivity : AppCompatActivity() {
         ) {
             SetupManager.enableAccessibilityService(this)
         }
+        val onboarding = onboardingView
         if (QrPairingService.currentState.done && SetupManager.hasWriteSecureSettings(this)) {
-            qrDialog?.dismiss()
-            QrPairingService.stop(this)
+            if (onboarding != null && onboarding.currentStep == OnboardingStep.CONNECT && mode == DeviceMode.GOOGLE_TV) {
+                handleOnboardingQrCompleted(QrPairingService.currentState)
+            } else if (onboarding == null) {
+                qrDialog?.dismiss()
+                QrPairingService.stop(this)
+            }
         }
-        render()
+        if (onboarding == null) render()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         if (intent.getBooleanExtra(EXTRA_QR_PAIRED, false)) {
-            handleQrCompleted(focusTag = "setup_qr")
+            if (onboardingView != null) {
+                handleOnboardingQrCompleted(QrPairingService.currentState)
+            } else {
+                handleQrCompleted(focusTag = "setup_qr")
+            }
         }
     }
 
     override fun onDestroy() {
         CompanionAccessibilityService.keyCaptureListener = null
+        if (onboardingQrActive) {
+            onboardingQrActive = false
+            QrPairingService.onStateChanged = null
+            QrPairingService.stop(this)
+        }
         QrPairingService.onStateChanged = null
         progressDialog?.dismiss()
         captureDialog?.dismiss()
@@ -157,16 +229,28 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        val onboarding = onboardingView
+        if (onboarding != null) {
+            if (!onboarding.handleBack()) {
+                finishOnboardingToDashboard()
+            }
+            return
+        }
+        @Suppress("DEPRECATION")
+        super.onBackPressed()
+    }
+
     private fun buildSidePanel(): LinearLayout {
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(UiKit.BG_PANEL)
-            setPadding(dp(24f), dp(28f), dp(30f), dp(26f))
+            setPadding(dp(16f), dp(32f), dp(48f), dp(32f))
         }
 
         val statusCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = UiKit.roundedRect(this@MainActivity, UiKit.BG_CARD, 14f, UiKit.BORDER_SUBTLE, 1f)
+            background = UiKit.roundedRect(this@MainActivity, UiKit.BG_CARD, 18f, UiKit.BORDER_SUBTLE, 1f)
             setPadding(dp(18f), dp(16f), dp(18f), dp(16f))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -209,7 +293,7 @@ class MainActivity : AppCompatActivity() {
 
         val contextCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = UiKit.roundedRect(this@MainActivity, UiKit.BG_CARD, 14f, UiKit.BORDER_SUBTLE, 1f)
+            background = UiKit.roundedRect(this@MainActivity, UiKit.BG_CARD, 18f, UiKit.BORDER_SUBTLE, 1f)
             setPadding(dp(18f), dp(16f), dp(18f), dp(16f))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -249,11 +333,28 @@ class MainActivity : AppCompatActivity() {
             setTextColor(UiKit.TEXT_FAINT)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
             typeface = UiKit.nunitoBold(this@MainActivity)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { topMargin = dp(8f) }
+        }
+        val footerBox = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(
+                UiKit.keyHintBar(
+                    this@MainActivity,
+                    listOf(
+                        "OK" to getString(R.string.hint_select),
+                        getString(R.string.onb_back_key) to getString(R.string.hint_exit),
+                    ),
+                ),
+            )
+            addView(footerView)
         }
 
         panel.addView(statusCard)
         panel.addView(contextCard)
-        panel.addView(footerView)
+        panel.addView(footerBox)
         return panel
     }
 
@@ -659,6 +760,14 @@ class MainActivity : AppCompatActivity() {
                 helpText = getString(R.string.about_help),
             ) { showAboutDialog() },
         )
+        rootList.addView(
+            actionRow(
+                tag = "run_wizard",
+                title = getString(R.string.run_setup_wizard_title),
+                subtitle = getString(R.string.run_setup_wizard_desc),
+                helpText = getString(R.string.run_setup_wizard_help),
+            ) { openOnboarding() },
+        )
 
         // --- Maintenance section ---
         rootList.addView(sectionHeader(getString(R.string.section_maintenance)))
@@ -738,11 +847,15 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, 0, 0, dp(10f))
+            addView(ImageView(this@MainActivity).apply {
+                setImageResource(R.mipmap.ic_launcher)
+                layoutParams = LinearLayout.LayoutParams(dp(32f), dp(32f)).apply { marginEnd = dp(10f) }
+            })
             addView(TextView(this@MainActivity).apply {
                 text = getString(R.string.app_name)
                 setTextColor(Color.WHITE)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 25f)
-                typeface = UiKit.nunitoExtraBold(this@MainActivity)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                typeface = UiKit.nunitoBold(this@MainActivity)
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             })
             val deviceName = when (mode) {
@@ -829,8 +942,8 @@ class MainActivity : AppCompatActivity() {
     ): View {
         val restingFill = if (highlight) 0x26FB8B2F else UiKit.BG_CARD
         val restingStroke = if (highlight) 0x66FB8B2F else UiKit.BORDER_SUBTLE
-        val restingBg = UiKit.roundedRect(this, restingFill, 12f, restingStroke, 1f)
-        val focusedBg = UiKit.roundedRect(this, UiKit.BG_CARD_FOCUS, 12f)
+        val restingBg = UiKit.roundedRect(this, restingFill, 14f, restingStroke, 1f)
+        val focusedBg = UiKit.roundedRect(this, 0xFF222A3B.toInt(), 14f, Color.WHITE, 2f)
 
         val titleView = TextView(this).apply {
             text = title
@@ -859,7 +972,7 @@ class MainActivity : AppCompatActivity() {
 
         val badgeTone = badgeToneOverride ?: when {
             !missingReqs.isNullOrEmpty() -> UiKit.BadgeTone.AMBER
-            badgeOk -> UiKit.BadgeTone.GREEN
+            badgeOk || badge.equals(getString(R.string.state_ready), ignoreCase = true) -> UiKit.BadgeTone.GREEN
             highlight -> UiKit.BadgeTone.CORAL
             else -> UiKit.BadgeTone.MUTED
         }
@@ -888,18 +1001,6 @@ class MainActivity : AppCompatActivity() {
                     contextTitleView.text = title
                     contextDescView.text = helpText
                     updateContextRequirement(missingReqs)
-                }
-                titleView.setTextColor(if (hasFocus) UiKit.INK else UiKit.TEXT_PRIMARY)
-                subtitleView.setTextColor(if (hasFocus) UiKit.INK_MUTED else UiKit.TEXT_MUTED)
-                badgeView?.let { b ->
-                    if (hasFocus) {
-                        b.setTextColor(UiKit.INK)
-                        b.background = UiKit.roundedRect(this@MainActivity, 0x1A0B0D12, 99f, 0x330B0D12, 1f)
-                    } else {
-                        val restored = UiKit.makeBadge(this@MainActivity, badge.orEmpty(), badgeTone)
-                        b.setTextColor(restored.currentTextColor)
-                        b.background = restored.background
-                    }
                 }
             }
             setOnClickListener { onClick() }
@@ -1470,6 +1571,416 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // --- Onboarding wizard ---
+
+    private val onboardingListener = object : OnboardingView.Listener {
+        override fun onStepChanged(step: OnboardingStep) {
+            handleOnboardingStep(step)
+        }
+
+        override fun onDismissToDashboard() {
+            finishOnboardingToDashboard()
+        }
+
+        override fun onFireTvConnect() {
+            startOnboardingFireTvConnect()
+        }
+
+        override fun onOpenManualAdb() {
+            showManualCommandsDialog()
+        }
+
+        override fun onGoogleTvOpenWirelessDebugging() {
+            openDeveloperOptions()
+        }
+
+        override fun onGoogleTvRetryQr() {
+            restartOnboardingQr()
+        }
+
+        override fun onAndroidTvOpenSettings() {
+            openAndroidTvPicker()
+        }
+
+        override fun onAndroidTvAlreadySelected() {
+            startOnboardingAndroidTvApply()
+        }
+
+        override fun onTestScreensaver() {
+            runTestScreensaver()
+        }
+
+        override fun onTryAgain() {
+        }
+    }
+
+    private fun openOnboarding() {
+        showOnboarding(initialStep = OnboardingStep.WELCOME, preview = false)
+    }
+
+    private fun showOnboarding(
+        initialStep: OnboardingStep = OnboardingStep.WELCOME,
+        preview: Boolean = false,
+    ) {
+        stopOnboardingQr()
+        onboardingView?.let { rootFrame.removeView(it) }
+        val view = OnboardingView(
+            context = this,
+            mode = mode,
+            listener = onboardingListener,
+            initialStep = initialStep,
+            initialChoices = OnboardingChoices(
+                setScreensaver = true,
+                autoRestore = Prefs.isAutoRestoreScreensaver(this),
+                remoteShortcuts = Prefs.getWantAccessibility(this),
+            ),
+        )
+        onboardingView = view
+        dashboardView.visibility = View.GONE
+        rootFrame.addView(
+            view,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            ),
+        )
+        if (preview && (initialStep == OnboardingStep.APPLYING || initialStep == OnboardingStep.DONE)) {
+            view.setStepItems(previewItemsFor(initialStep))
+        }
+        handleOnboardingStep(initialStep)
+    }
+
+    private fun finishOnboardingToDashboard() {
+        Prefs.setOnboardingDone(this, true)
+        dismissOnboarding()
+    }
+
+    private fun dismissOnboarding() {
+        stopOnboardingQr()
+        onboardingView?.let { rootFrame.removeView(it) }
+        onboardingView = null
+        pendingOnboardingChoices = null
+        dashboardView.visibility = View.VISIBLE
+        render()
+    }
+
+    private fun handleOnboardingStep(step: OnboardingStep) {
+        if (mode == DeviceMode.GOOGLE_TV) {
+            if (step == OnboardingStep.CONNECT) {
+                if (!onboardingQrActive) startOnboardingQr()
+            } else if (onboardingQrActive) {
+                stopOnboardingQr()
+            }
+        }
+    }
+
+    private fun startOnboardingQr() {
+        onboardingQrActive = true
+        onboardingQrDoneHandled = false
+        QrPairingService.start(this)
+        QrPairingService.onStateChanged = { state ->
+            val view = onboardingView
+            if (view != null) {
+                view.setQrState(state)
+                if (state.done) handleOnboardingQrCompleted(state)
+            }
+        }
+        val initial = QrPairingService.currentState
+        onboardingView?.setQrState(initial)
+        if (initial.done) handleOnboardingQrCompleted(initial)
+    }
+
+    private fun restartOnboardingQr() {
+        stopOnboardingQr()
+        onboardingView?.setQrState(QrPairingService.State())
+        rootFrame.postDelayed({
+            val view = onboardingView ?: return@postDelayed
+            if (mode == DeviceMode.GOOGLE_TV &&
+                view.currentStep == OnboardingStep.CONNECT &&
+                !onboardingQrActive
+            ) {
+                startOnboardingQr()
+            }
+        }, 250L)
+    }
+
+    private fun stopOnboardingQr() {
+        if (!onboardingQrActive) return
+        onboardingQrActive = false
+        QrPairingService.onStateChanged = null
+        QrPairingService.stop(this)
+    }
+
+    private fun handleOnboardingQrCompleted(state: QrPairingService.State) {
+        if (onboardingQrDoneHandled) return
+        val view = onboardingView ?: return
+        if (view.currentStep != OnboardingStep.CONNECT && view.currentStep != OnboardingStep.APPLYING) return
+        onboardingQrDoneHandled = true
+        stopOnboardingQr()
+        val choices = view.choices
+        view.showStep(OnboardingStep.APPLYING)
+        view.setStepItems(googleTvWorkingItems(choices))
+        rootFrame.postDelayed({
+            if (onboardingView !== view) return@postDelayed
+            applyOnboardingChoices(choices)
+            view.setStepItems(evaluateStepItems(choices, mode))
+            view.showStep(OnboardingStep.DONE)
+            Prefs.setOnboardingDone(this, true)
+        }, 700L)
+    }
+
+    private fun startOnboardingFireTvConnect() {
+        val choices = onboardingView?.choices ?: return
+        if (!SetupManager.isAdbEnabled(this)) {
+            TvDialogs.confirm(
+                context = this,
+                eyebrow = getString(R.string.modal_eyebrow_setup),
+                title = getString(R.string.adb_off_title),
+                message = getString(R.string.adb_off_msg),
+                positiveLabel = getString(R.string.open_dev_options),
+                negativeLabel = getString(R.string.close_btn),
+            ) { openDeveloperOptions() }
+            return
+        }
+        if (SetupManager.hasAlwaysOnVpn(this)) {
+            showAlwaysOnVpnDialog()
+            return
+        }
+        val prepareIntent = runCatching { VpnService.prepare(this) }.getOrNull()
+        if (prepareIntent != null) {
+            pendingOnboardingChoices = choices
+            vpnLauncher.launch(prepareIntent)
+        } else {
+            runOnboardingVpnAdbSetup(choices)
+        }
+    }
+
+    private fun runOnboardingVpnAdbSetup(choices: OnboardingChoices) {
+        val view = onboardingView ?: return
+        view.showStep(OnboardingStep.APPLYING)
+        view.setStepItems(fireTvWorkingItems(choices))
+        val started = AdbVpnService.run(this, SetupManager.setupCommands(packageName)) { _, error ->
+            val current = onboardingView
+            if (current === view) {
+                if (error != null) {
+                    showOnboardingCancelled(getString(R.string.onb_cancelled_error_fmt, error))
+                } else {
+                    if (SetupManager.hasWriteSecureSettings(this)) {
+                        SetupManager.enableAccessibilityService(this)
+                    }
+                    applyOnboardingChoices(choices)
+                    current.setStepItems(evaluateStepItems(choices, mode))
+                    current.showStep(OnboardingStep.DONE)
+                    Prefs.setOnboardingDone(this, true)
+                }
+            }
+        }
+        if (!started) {
+            showOnboardingCancelled(
+                getString(R.string.onb_cancelled_error_fmt, getString(R.string.onb_error_vpn_busy)),
+            )
+        }
+    }
+
+    private fun startOnboardingAndroidTvApply() {
+        val view = onboardingView ?: return
+        val choices = view.choices
+        view.showStep(OnboardingStep.APPLYING)
+        view.setStepItems(androidTvWorkingItems(choices))
+        rootFrame.postDelayed({
+            if (onboardingView !== view) return@postDelayed
+            applyOnboardingChoices(choices)
+            view.setStepItems(evaluateStepItems(choices, mode))
+            view.showStep(OnboardingStep.DONE)
+            Prefs.setOnboardingDone(this, true)
+        }, 500L)
+    }
+
+    private fun showOnboardingCancelled(message: String? = null) {
+        val view = onboardingView ?: return
+        stopOnboardingQr()
+        view.setCancelMessage(message)
+        view.showStep(OnboardingStep.CANCELLED)
+    }
+
+    private fun applyOnboardingChoices(choices: OnboardingChoices) {
+        val hasSecure = SetupManager.hasWriteSecureSettings(this)
+        if (choices.remoteShortcuts) Prefs.setWantAccessibility(this, true)
+        if (hasSecure && choices.remoteShortcuts && !SetupManager.isAccessibilityEnabled(this)) {
+            SetupManager.enableAccessibilityService(this)
+        }
+        val autoRestoreApplies = mode == DeviceMode.FIRE_OS_7 || mode == DeviceMode.GOOGLE_TV
+        if (autoRestoreApplies) Prefs.setAutoRestoreScreensaver(this, choices.autoRestore)
+        if (!choices.setScreensaver) return
+        if (ScreensaverManager.findSofadropPackage(this) == null) return
+        when (mode) {
+            DeviceMode.FIRE_OS_8 -> {
+                if (SetupManager.hasOverlayPermission(this) && SetupManager.isAccessibilityEnabled(this)) {
+                    Prefs.setFireOs8ReplaceAmbient(this, true)
+                    Prefs.setWantAccessibility(this, true)
+                }
+            }
+            DeviceMode.ANDROID_TV -> Unit
+            else -> {
+                val dream = ScreensaverManager.listDreams(this).firstOrNull { it.isSofadrop }
+                if (dream != null) ScreensaverManager.applyScreensaver(this, dream.component, mode)
+            }
+        }
+    }
+
+    private fun evaluateStepItems(choices: OnboardingChoices, deviceMode: DeviceMode): List<StepItem> {
+        val items = mutableListOf<StepItem>()
+        val hasSecure = SetupManager.hasWriteSecureSettings(this)
+        val hasOverlay = SetupManager.hasOverlayPermission(this)
+        val hasA11y = SetupManager.isAccessibilityEnabled(this)
+        val hasSofadrop = ScreensaverManager.findSofadropPackage(this) != null
+        fun status(ok: Boolean): ItemStatus = if (ok) ItemStatus.ALLOWED else ItemStatus.WARNING
+
+        when {
+            deviceMode.isFireTv -> {
+                items += StepItem("secure", getString(R.string.onb_item_secure_settings), status(hasSecure))
+                items += StepItem("overlay", getString(R.string.onb_item_overlay), status(hasOverlay))
+                items += StepItem("a11y", getString(R.string.onb_item_accessibility), status(hasA11y))
+            }
+            deviceMode == DeviceMode.GOOGLE_TV -> {
+                items += StepItem("secure", getString(R.string.onb_item_secure_settings), status(hasSecure))
+                items += StepItem("a11y", getString(R.string.onb_item_accessibility), status(hasA11y))
+            }
+        }
+
+        if (choices.setScreensaver) {
+            val screensaverOk = when {
+                !hasSofadrop -> false
+                deviceMode == DeviceMode.FIRE_OS_8 ->
+                    Prefs.isFireOs8ReplaceAmbient(this) && hasOverlay && hasA11y
+                else -> {
+                    val current = ScreensaverManager.currentScreensaver(this)
+                    val selected = Prefs.getSelectedScreensaver(this)
+                    current?.let { ScreensaverManager.isSofadropComponent(it) } == true ||
+                        selected?.let { ScreensaverManager.isSofadropComponent(it) } == true
+                }
+            }
+            val label = when {
+                deviceMode == DeviceMode.FIRE_OS_8 -> getString(R.string.onb_item_fire8_ambient)
+                deviceMode == DeviceMode.ANDROID_TV -> getString(R.string.onb_item_screensaver_selected)
+                else -> getString(R.string.onb_item_screensaver)
+            }
+            items += StepItem("screensaver", label, status(screensaverOk))
+        }
+
+        val autoRestoreApplies = deviceMode == DeviceMode.FIRE_OS_7 || deviceMode == DeviceMode.GOOGLE_TV
+        if (autoRestoreApplies && choices.autoRestore) {
+            val ok = hasSecure && Prefs.isAutoRestoreScreensaver(this)
+            items += StepItem("auto_restore", getString(R.string.onb_item_auto_restore), status(ok))
+        }
+
+        val hasCoreA11y = deviceMode.isFireTv || deviceMode == DeviceMode.GOOGLE_TV
+        if (choices.remoteShortcuts && !hasCoreA11y) {
+            items += StepItem("shortcuts", getString(R.string.onb_item_shortcuts), status(hasA11y))
+        }
+
+        if (items.isEmpty()) {
+            items += StepItem("done", getString(R.string.onb_done_card_title), ItemStatus.ALLOWED)
+        }
+        return items
+    }
+
+    private fun fireTvWorkingItems(choices: OnboardingChoices): List<StepItem> = buildList {
+        add(StepItem("adb", getString(R.string.onb_item_local_adb), ItemStatus.WORKING))
+        add(StepItem("secure", getString(R.string.onb_item_secure_settings), ItemStatus.PENDING))
+        add(StepItem("overlay", getString(R.string.onb_item_overlay), ItemStatus.PENDING))
+        add(StepItem("a11y", getString(R.string.onb_item_accessibility), ItemStatus.PENDING))
+        if (choices.setScreensaver) {
+            val label = if (mode == DeviceMode.FIRE_OS_8) {
+                getString(R.string.onb_item_fire8_ambient)
+            } else {
+                getString(R.string.onb_item_screensaver)
+            }
+            add(StepItem("screensaver", label, ItemStatus.PENDING))
+        }
+        if (choices.autoRestore && mode == DeviceMode.FIRE_OS_7) {
+            add(StepItem("auto_restore", getString(R.string.onb_item_auto_restore), ItemStatus.PENDING))
+        }
+    }
+
+    private fun googleTvWorkingItems(choices: OnboardingChoices): List<StepItem> = buildList {
+        val hasSecure = SetupManager.hasWriteSecureSettings(this@MainActivity)
+        val hasA11y = SetupManager.isAccessibilityEnabled(this@MainActivity)
+        add(StepItem("pair", getString(R.string.onb_item_phone_paired), ItemStatus.ALLOWED))
+        add(
+            StepItem(
+                "secure",
+                getString(R.string.onb_item_secure_settings),
+                if (hasSecure) ItemStatus.ALLOWED else ItemStatus.WORKING,
+            ),
+        )
+        add(
+            StepItem(
+                "a11y",
+                getString(R.string.onb_item_accessibility),
+                if (hasA11y) ItemStatus.ALLOWED else ItemStatus.PENDING,
+            ),
+        )
+        if (choices.setScreensaver) {
+            add(StepItem("screensaver", getString(R.string.onb_item_screensaver), ItemStatus.PENDING))
+        }
+        if (choices.autoRestore) {
+            add(StepItem("auto_restore", getString(R.string.onb_item_auto_restore), ItemStatus.PENDING))
+        }
+    }
+
+    private fun androidTvWorkingItems(choices: OnboardingChoices): List<StepItem> = buildList {
+        if (choices.setScreensaver) {
+            add(StepItem("screensaver", getString(R.string.onb_item_screensaver_selected), ItemStatus.WORKING))
+        }
+        if (choices.remoteShortcuts) {
+            add(StepItem("shortcuts", getString(R.string.onb_item_shortcuts), ItemStatus.PENDING))
+        }
+        if (isEmpty()) {
+            add(StepItem("dashboard", getString(R.string.onb_done_card_title), ItemStatus.WORKING))
+        }
+    }
+
+    private fun previewItemsFor(step: OnboardingStep): List<StepItem> = when (step) {
+        OnboardingStep.APPLYING -> listOf(
+            StepItem("adb", getString(R.string.onb_item_local_adb), ItemStatus.ALLOWED),
+            StepItem("secure", getString(R.string.onb_item_secure_settings), ItemStatus.WORKING),
+            StepItem("overlay", getString(R.string.onb_item_overlay), ItemStatus.PENDING),
+            StepItem("a11y", getString(R.string.onb_item_accessibility), ItemStatus.PENDING),
+        )
+        OnboardingStep.DONE -> listOf(
+            StepItem("secure", getString(R.string.onb_item_secure_settings), ItemStatus.ALLOWED),
+            StepItem("overlay", getString(R.string.onb_item_overlay), ItemStatus.ALLOWED),
+            StepItem("a11y", getString(R.string.onb_item_accessibility), ItemStatus.ALLOWED),
+            StepItem("screensaver", getString(R.string.onb_item_screensaver), ItemStatus.ALLOWED),
+        )
+        else -> emptyList()
+    }
+
+    private fun runTestScreensaver() {
+        if (!ScreensaverManager.launchSofadropScreensaver(this)) {
+            toast(getString(R.string.need_sofadrop_msg))
+        }
+    }
+
+    private fun parsePreviewMode(value: String?): DeviceMode? = when (value) {
+        "google_tv" -> DeviceMode.GOOGLE_TV
+        "fire_os_8" -> DeviceMode.FIRE_OS_8
+        "fire_os_7" -> DeviceMode.FIRE_OS_7
+        "android_tv" -> DeviceMode.ANDROID_TV
+        else -> null
+    }
+
+    private fun parsePreviewStep(value: String?): OnboardingStep? = when (value) {
+        "welcome" -> OnboardingStep.WELCOME
+        "choose" -> OnboardingStep.CHOOSE_FEATURES
+        "connect" -> OnboardingStep.CONNECT
+        "applying" -> OnboardingStep.APPLYING
+        "done" -> OnboardingStep.DONE
+        "cancelled" -> OnboardingStep.CANCELLED
+        else -> null
+    }
+
     private fun toast(msg: String) {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
     }
@@ -1478,5 +1989,8 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_QR_PAIRED = "extra_qr_paired"
+        const val EXTRA_ONBOARDING_FORCE = "onboarding_force"
+        const val EXTRA_ONBOARDING_PREVIEW_MODE = "onboarding_preview_mode"
+        const val EXTRA_ONBOARDING_PREVIEW_STEP = "onboarding_preview_step"
     }
 }

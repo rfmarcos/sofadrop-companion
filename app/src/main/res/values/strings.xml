@@ -31,6 +31,8 @@
     <string name="panel_default_context_desc">Configure your TV screensaver without a computer and bind remote keys to Sofadrop actions.</string>
     <string name="footer_version_fmt">v%1$s  ·  %2$s</string>
     <string name="footer_up_to_date">Open source (MIT)</string>
+    <string name="hint_select">Select</string>
+    <string name="hint_exit">Exit</string>
     <string name="footer_update_ready">Update %1$s ready</string>
 
     <string name="setup_on_tv_title">1. Set up on this TV (no PC)</string>
@@ -232,4 +234,113 @@
     <string name="req_go_setup_btn">Go to setup</string>
     <string name="req_go_a11y_btn">Enable Accessibility</string>
     <string name="req_subtitle_missing_fmt">Locked · Missing: %1$s</string>
+
+    <string name="run_setup_wizard_title">Run setup wizard</string>
+    <string name="run_setup_wizard_desc">Walk through setup again step by step.</string>
+    <string name="run_setup_wizard_help">Reopens the guided setup with device detection, feature picks and connection help.</string>
+
+    <string name="onb_step_1">What to set up</string>
+    <string name="onb_step_2">Connect</string>
+    <string name="onb_step_3">Finish</string>
+    <string name="onb_back_key">BACK</string>
+    <string name="onb_prev_step">Previous step</string>
+    <string name="onb_skip">Skip</string>
+
+    <string name="onb_welcome_title">Your TV, ready for Sofadrop.</string>
+    <string name="onb_welcome_subtitle_fire_os_8">Set up Sofadrop Companion on your Fire TV in a couple of taps. No computer needed.</string>
+    <string name="onb_welcome_subtitle_fire_os_7">Set up Sofadrop Companion on your Fire TV in a couple of taps. No computer needed.</string>
+    <string name="onb_welcome_subtitle_google_tv">Pair your Google TV with your phone and let Companion do the rest. No computer needed.</string>
+    <string name="onb_welcome_subtitle_android_tv">Pick Sofadrop as your screensaver on Android TV in a few quick steps.</string>
+    <string name="onb_get_started">Get started</string>
+    <string name="onb_skip_for_now">Skip for now</string>
+    <string name="onb_welcome_card_eyebrow">This device</string>
+    <string name="onb_welcome_point_fire8_1">Replaces Ambient Experience with Sofadrop\'s screensaver</string>
+    <string name="onb_welcome_point_fire8_2">Sets your idle delay and keeps everything ready</string>
+    <string name="onb_welcome_point_fire8_3">Optional remote shortcuts with Accessibility</string>
+    <string name="onb_welcome_point_fire7_1">Sets Sofadrop as your Fire TV screensaver</string>
+    <string name="onb_welcome_point_fire7_2">Restores it automatically after system updates</string>
+    <string name="onb_welcome_point_fire7_3">Optional remote shortcuts with Accessibility</string>
+    <string name="onb_welcome_point_google_1">Pairs with your phone — no computer needed</string>
+    <string name="onb_welcome_point_google_2">Grants Secure settings and turns on Accessibility</string>
+    <string name="onb_welcome_point_google_3">Sets Sofadrop as your screensaver</string>
+    <string name="onb_welcome_point_android_1">Opens your TV\'s screensaver settings</string>
+    <string name="onb_welcome_point_android_2">Checks that Sofadrop is selected</string>
+    <string name="onb_welcome_point_android_3">Optional remote shortcuts with Accessibility</string>
+
+    <string name="onb_choose_title">What to set up</string>
+    <string name="onb_choose_subtitle">Pick what Companion should configure now. You can change it later in the dashboard.</string>
+    <string name="onb_choose_card_eyebrow">Step 1 · What to set up</string>
+    <string name="onb_feature_screensaver">Sofadrop screensaver</string>
+    <string name="onb_feature_auto_restore">Restore after updates</string>
+    <string name="onb_feature_auto_restore_sub">Bring Sofadrop back if a TV update resets your screensaver.</string>
+    <string name="onb_feature_shortcuts">Remote shortcuts</string>
+    <string name="onb_feature_shortcuts_sub">Enable Accessibility to bind remote buttons to Sofadrop actions.</string>
+    <string name="onb_feature_screensaver_card_desc">Sets Sofadrop as your screensaver (or replaces Ambient Experience on Fire OS 8) so your wallpapers appear when the TV is idle.</string>
+    <string name="onb_feature_auto_restore_card_desc">At boot, Companion checks whether a system update reset your screensaver and puts Sofadrop back automatically.</string>
+    <string name="onb_feature_shortcuts_card_desc">Turns on the Accessibility service so you can assign remote buttons to open the current wallpaper\'s title or start the screensaver.</string>
+    <string name="onb_continue">Continue</string>
+
+    <string name="onb_fire_card_eyebrow">On this TV</string>
+    <string name="onb_fire_connect_title">Confirm on this device</string>
+    <string name="onb_fire_connect_body">The TV will show a system prompt: <b>Allow USB debugging?</b>\n\nTick <b>Always allow from this computer</b> and press <b>OK</b> (not Back). A connection request may appear first: press Down, then OK.</string>
+    <string name="onb_fire_connect_note">The message mentions a computer. That is Sofadrop Companion itself, on this TV.</string>
+    <string name="onb_phone_or_computer">Phone or computer</string>
+    <string name="onb_fire_illustration_caption">System prompt · Tick “Always allow” and press OK</string>
+
+    <string name="onb_google_card_eyebrow">Pair with your phone</string>
+    <string name="onb_google_connect_title">Pair with your phone</string>
+    <string name="onb_google_connect_steps">1. Scan the QR code with your phone (same Wi-Fi).\n2. Open Settings → Wireless debugging → Pair device with pairing code.\n3. Enter the 6-digit code on your phone.</string>
+    <string name="onb_open_wireless_debugging">Open Wireless Debugging</string>
+    <string name="onb_retry_qr">Retry QR</string>
+    <string name="onb_google_qr_hint">Scan with your phone camera or browser</string>
+
+    <string name="onb_android_card_eyebrow">On your TV</string>
+    <string name="onb_android_connect_title">Choose Sofadrop as screensaver</string>
+    <string name="onb_android_connect_body">Open your TV\'s screensaver settings and pick Sofadrop from the list. This only takes a moment.</string>
+    <string name="onb_open_screensaver_settings">Open screensaver settings</string>
+    <string name="onb_already_selected">Already selected</string>
+    <string name="onb_android_route_settings">Settings</string>
+    <string name="onb_android_route_screensaver">Screen saver</string>
+    <string name="onb_android_route_sofadrop">Sofadrop</string>
+    <string name="onb_android_caption">Screensaver settings are in your TV\'s system menu.</string>
+
+    <string name="onb_finish_card_eyebrow">Finish</string>
+    <string name="onb_applying_title">Setting up…</string>
+    <string name="onb_applying_subtitle">Keep the TV on while Companion finishes.</string>
+    <string name="onb_applying_card_title">Working on it…</string>
+    <string name="onb_applying_card_desc">Follow the prompts on the TV if one appears.</string>
+    <string name="onb_done_title">Ready to go</string>
+    <string name="onb_done_subtitle">You can change any of this later from the dashboard.</string>
+    <string name="onb_done_subtitle_warn">Almost there — a couple of steps still need your attention.</string>
+    <string name="onb_done_recovery_note">Some steps were not granted. You can retry them anytime from the dashboard.</string>
+    <string name="onb_open_dashboard">Open dashboard</string>
+    <string name="onb_test_screensaver">Test screensaver</string>
+    <string name="onb_done_card_title">All set</string>
+    <string name="onb_done_card_title_warn">Needs attention</string>
+    <string name="onb_done_card_desc">Sofadrop Companion is configured.</string>
+    <string name="onb_done_card_desc_warn">You can finish the remaining steps from the dashboard.</string>
+
+    <string name="onb_cancelled_card_eyebrow">Cancelled</string>
+    <string name="onb_cancelled_title">Nothing was changed</string>
+    <string name="onb_cancelled_body">Setup was stopped before anything was applied. You can try again or use the manual ADB commands.</string>
+    <string name="onb_cancelled_vpn_denied">The VPN permission was not granted, so setup did not run. Nothing was changed.</string>
+    <string name="onb_cancelled_error_fmt">Setup stopped: %1$s. Nothing was changed.</string>
+    <string name="onb_error_vpn_busy">Another setup session is already running</string>
+    <string name="onb_try_again">Try again</string>
+    <string name="onb_not_now">Not now</string>
+    <string name="onb_cancelled_card_title">No changes</string>
+    <string name="onb_cancelled_card_desc">Your TV settings are exactly as they were.</string>
+
+    <string name="onb_item_local_adb">Local ADB session</string>
+    <string name="onb_item_secure_settings">Secure settings</string>
+    <string name="onb_item_overlay">Overlay permission</string>
+    <string name="onb_item_accessibility">Accessibility service</string>
+    <string name="onb_item_phone_paired">Phone paired</string>
+    <string name="onb_item_screensaver">Sofadrop screensaver</string>
+    <string name="onb_item_fire8_ambient">Replace Ambient Experience</string>
+    <string name="onb_item_auto_restore">Restore after updates</string>
+    <string name="onb_item_shortcuts">Remote shortcuts</string>
+    <string name="onb_item_screensaver_selected">Screensaver selected</string>
+    <string name="onb_item_warning_badge">Review</string>
+    <string name="onb_item_failed_badge">Failed</string>
 </resources>

@@ -28,6 +28,7 @@ object Prefs {
     private const val KEY_UPDATE_NOTES = "update_notes"
     private const val KEY_UPDATE_CHECKED_AT = "update_checked_at"
     private const val KEY_LAST_WIRELESS_CONNECT_PORT = "last_wireless_connect_port"
+    private const val KEY_ONBOARDING_DONE = "onboarding_done"
 
     private fun prefs(context: Context): SharedPreferences =
         context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -155,6 +156,13 @@ object Prefs {
         if (port in 1024..65535) {
             prefs(context).edit().putInt(KEY_LAST_WIRELESS_CONNECT_PORT, port).apply()
         }
+    }
+
+    fun isOnboardingDone(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_ONBOARDING_DONE, false)
+
+    fun setOnboardingDone(context: Context, done: Boolean) {
+        prefs(context).edit().putBoolean(KEY_ONBOARDING_DONE, done).apply()
     }
 
     fun clearAll(context: Context) {
