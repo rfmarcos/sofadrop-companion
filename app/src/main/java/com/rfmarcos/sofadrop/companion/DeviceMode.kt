@@ -17,6 +17,12 @@ enum class DeviceMode {
     val usesDreamService: Boolean
         get() = this != FIRE_OS_8
 
+    fun usesDirectSelfAdb(sdkInt: Int = Build.VERSION.SDK_INT): Boolean =
+        isFireTv || sdkInt < 30
+
+    fun supportsWirelessPairing(sdkInt: Int = Build.VERSION.SDK_INT): Boolean =
+        !isFireTv && sdkInt >= 30
+
     companion object {
         private const val FEATURE_FIRE_TV = "amazon.hardware.fire_tv"
         private const val FEATURE_GOOGLE_TV = "com.google.android.feature.AMATI_EXPERIENCE"
@@ -37,7 +43,7 @@ enum class DeviceMode {
         ): DeviceMode = when {
             isFireTv -> if (sdkInt >= 30) FIRE_OS_8 else FIRE_OS_7
             isGoogleTv -> GOOGLE_TV
-            hasDreamPicker -> ANDROID_TV
+            hasDreamPicker || sdkInt < 30 -> ANDROID_TV
             else -> GOOGLE_TV
         }
     }

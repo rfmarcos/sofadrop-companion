@@ -201,8 +201,8 @@ class OnboardingView(
                 topMargin = dp(12f)
                 bottomMargin = dp(8f)
             }
-            clipChildren = false
-            clipToPadding = false
+            clipChildren = true
+            clipToPadding = true
         }
         contentHost.addView(bodyHost)
 
@@ -212,7 +212,7 @@ class OnboardingView(
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT,
-            )
+            ).apply { topMargin = dp(14f) }
             clipChildren = false
             clipToPadding = false
         }
@@ -369,6 +369,7 @@ class OnboardingView(
             overScrollMode = View.OVER_SCROLL_NEVER
             clipChildren = false
             clipToPadding = false
+            setPadding(0, 0, 0, dp(16f))
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 50f)
         }
         val left = LinearLayout(context).apply {
@@ -598,11 +599,11 @@ class OnboardingView(
         defs.firstOrNull()?.let { updateFeatureCard(it) }
 
         left.addView(textView(context.getString(R.string.onb_choose_title), 32f, UiKit.TEXT_PRIMARY, UiKit.nunitoBold(context)).apply {
-            setPadding(0, 0, 0, dp(8f))
+            setPadding(0, 0, 0, dp(6f))
         })
         left.addView(textView(context.getString(R.string.onb_choose_subtitle), 14.5f, UiKit.TEXT_MUTED, UiKit.nunitoBold(context)).apply {
-            setLineSpacing(dp(3f).toFloat(), 1.05f)
-            setPadding(0, 0, 0, dp(16f))
+            setLineSpacing(dp(2.5f).toFloat(), 1.03f)
+            setPadding(0, 0, 0, dp(10f))
         })
 
         val listBox = LinearLayout(context).apply {
@@ -648,11 +649,11 @@ class OnboardingView(
             val row = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(14f), dp(12f), dp(14f), dp(12f))
+                setPadding(dp(14f), dp(9f), dp(14f), dp(9f))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT,
-                ).apply { bottomMargin = dp(8f) }
+                ).apply { bottomMargin = dp(6f) }
                 addView(checkbox)
                 addView(texts)
                 setOnClickListener {
@@ -678,7 +679,7 @@ class OnboardingView(
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT,
-            ).apply { topMargin = dp(16f) },
+            ).apply { topMargin = dp(10f) },
         )
         pendingFocus = firstRow ?: continueBtn
     }
@@ -687,13 +688,13 @@ class OnboardingView(
 
     private fun buildConnect(left: LinearLayout, card: LinearLayout) {
         when {
-            mode.isFireTv -> buildFireConnect(left, card)
+            mode.usesDirectSelfAdb() -> buildDirectConnect(left, card, androidTv = mode == DeviceMode.ANDROID_TV)
             mode == DeviceMode.GOOGLE_TV -> buildGoogleConnect(left, card)
             else -> buildAndroidTvConnect(left, card)
         }
     }
 
-    private fun buildFireConnect(left: LinearLayout, card: LinearLayout) {
+    private fun buildDirectConnect(left: LinearLayout, card: LinearLayout, androidTv: Boolean) {
         left.addView(textView(context.getString(R.string.onb_fire_connect_title), 32f, UiKit.TEXT_PRIMARY, UiKit.nunitoBold(context)).apply {
             setPadding(0, 0, 0, dp(10f))
         })
@@ -723,6 +724,19 @@ class OnboardingView(
             listener.onOpenManualAdb()
         }
         left.addView(btnRow)
+        if (androidTv) {
+            val row2 = buttonRow()
+            addButton(row2, context.getString(R.string.onb_open_screensaver_settings), primary = false) {
+                listener.onAndroidTvOpenSettings()
+            }
+            left.addView(
+                row2,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { topMargin = dp(10f) },
+            )
+        }
         pendingFocus = primary
 
         card.addView(cardEyebrow(context.getString(R.string.onb_fire_card_eyebrow)))

@@ -38,7 +38,7 @@
     <string name="setup_on_tv_title">1. Configurar en esta TV (sin PC)</string>
     <string name="setup_on_tv_desc_ready">Ya configurado. Pulsa para reaplicar permisos.</string>
     <string name="setup_on_tv_desc_pending">Desbloquea salvapantallas, tiempo de espera y atajos en un paso.</string>
-    <string name="setup_on_tv_help">Abre un breve túnel ADB privado dentro del propio Fire TV para conceder Ajustes seguros, Superposición y activar Accesibilidad sin ordenador.</string>
+    <string name="setup_on_tv_help">Abre un breve túnel ADB privado dentro de tu TV para conceder Ajustes seguros, Superposición y activar Accesibilidad sin ordenador.</string>
 
     <string name="setup_qr_title">1. Configurar con el móvil (sin PC)</string>
     <string name="setup_qr_desc_ready">Ya configurado. Pulsa para volver a vincular o reaplicar permisos.</string>
@@ -48,6 +48,7 @@
     <string name="setup_manual_adb_title">Comandos ADB manuales (alternativa)</string>
     <string name="setup_manual_adb_desc_google">Alternativa si tu router o VPN bloquea la vinculación por QR.</string>
     <string name="setup_manual_adb_desc_fire">Alternativa si usas una VPN siempre activa que bloquea la configuración local.</string>
+    <string name="setup_manual_adb_desc_android">Alternativa si la configuración en la TV falla o está bloqueada.</string>
     <string name="setup_manual_adb_help">Muestra los comandos ADB exactos con la IP local de tu TV ya rellenada para Windows, Mac, Linux o Termux.</string>
 
     <string name="setup_android_tv_picker_title">Abrir ajustes de salvapantallas</string>
@@ -61,6 +62,7 @@
 
     <string name="adb_off_title">Activa primero la depuración ADB</string>
     <string name="adb_off_msg">1. Ve a Ajustes &gt; Mi Fire TV &gt; Acerca de y pulsa 7 veces sobre el nombre del dispositivo.\n2. Entra en Opciones para desarrolladores y activa Depuración ADB.\n3. Vuelve aquí y pulsa Configurar en esta TV.</string>
+    <string name="adb_off_msg_android">1. Ve a Ajustes &gt; Preferencias del dispositivo &gt; Acerca de y pulsa 7 veces sobre Compilación.\n2. Entra en Opciones de desarrollador y activa Depuración USB.\n3. Vuelve aquí y pulsa Configurar en esta TV.</string>
     <string name="open_dev_options">Abrir opciones de desarrollador</string>
     <string name="always_on_vpn_title">VPN siempre activa detectada</string>
     <string name="always_on_vpn_msg">Fire OS impide configurar desde la TV mientras otra VPN esté como siempre activa. Usa los comandos ADB manuales.</string>

@@ -3,6 +3,7 @@ package com.rfmarcos.sofadrop.companion
 import android.app.Dialog
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Rect
 import android.net.Uri
 import android.net.VpnService
 import android.os.Bundle
@@ -123,7 +124,7 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             clipChildren = false
             clipToPadding = false
-            setPadding(dp(48f), dp(32f), dp(16f), dp(32f))
+            setPadding(dp(48f), dp(32f), dp(16f), dp(96f))
         }
         leftScroll.addView(rootList)
 
@@ -193,7 +194,9 @@ class MainActivity : AppCompatActivity() {
         }
         val onboarding = onboardingView
         if (QrPairingService.currentState.done && SetupManager.hasWriteSecureSettings(this)) {
-            if (onboarding != null && onboarding.currentStep == OnboardingStep.CONNECT && mode == DeviceMode.GOOGLE_TV) {
+            if (onboarding != null && onboarding.currentStep == OnboardingStep.CONNECT &&
+                mode == DeviceMode.GOOGLE_TV && mode.supportsWirelessPairing()
+            ) {
                 handleOnboardingQrCompleted(QrPairingService.currentState)
             } else if (onboarding == null) {
                 qrDialog?.dismiss()
@@ -392,15 +395,26 @@ class MainActivity : AppCompatActivity() {
         }
 
         // --- Setup section ---
-        val setupReqLabel = getString(if (mode.isFireTv) R.string.req_item_setup_fire else R.string.req_item_setup_google)
+        val directSelfAdb = mode.usesDirectSelfAdb()
+        val setupReqLabel = getString(if (directSelfAdb) R.string.req_item_setup_fire else R.string.req_item_setup_google)
         val primarySetupTag = when {
-            mode.isFireTv -> "setup_tv"
+            directSelfAdb -> "setup_tv"
             else -> "setup_qr"
         }
         rootList.addView(sectionHeader(getString(R.string.section_setup)))
         when {
-            mode.isFireTv -> {
+            directSelfAdb -> {
                 val ready = hasSecure && hasOverlay && hasA11y
+                if (mode == DeviceMode.ANDROID_TV) {
+                    rootList.addView(
+                        actionRow(
+                            tag = "setup_picker",
+                            title = getString(R.string.setup_android_tv_picker_title),
+                            subtitle = getString(R.string.setup_android_tv_picker_desc),
+                            helpText = getString(R.string.setup_android_tv_picker_help),
+                        ) { openAndroidTvPicker() },
+                    )
+                }
                 rootList.addView(
                     actionRow(
                         tag = "setup_tv",
@@ -426,12 +440,12 @@ class MainActivity : AppCompatActivity() {
                     actionRow(
                         tag = "setup_manual",
                         title = getString(R.string.setup_manual_adb_title),
-                        subtitle = getString(R.string.setup_manual_adb_desc_fire),
+                        subtitle = getString(if (mode == DeviceMode.ANDROID_TV) R.string.setup_manual_adb_desc_android else R.string.setup_manual_adb_desc_fire),
                         helpText = getString(R.string.setup_manual_adb_help),
                     ) { showManualCommandsDialog() },
                 )
             }
-            mode == DeviceMode.GOOGLE_TV -> {
+            mode == DeviceMode.GOOGLE_TV && mode.supportsWirelessPairing() -> {
                 rootList.addView(
                     actionRow(
                         tag = "setup_qr",
@@ -471,7 +485,7 @@ class MainActivity : AppCompatActivity() {
                         helpText = getString(R.string.setup_android_tv_picker_help),
                     ) { openAndroidTvPicker() },
                 )
-                if (!hasSecure) {
+                if (!hasSecure && mode.supportsWirelessPairing()) {
                     rootList.addView(
                         actionRow(
                             tag = "setup_qr",
@@ -492,6 +506,14 @@ class MainActivity : AppCompatActivity() {
                         badge = getString(if (hasA11y) R.string.state_on else R.string.state_off),
                         badgeOk = hasA11y,
                     ) { toggleOrOpenAccessibility() },
+                )
+                rootList.addView(
+                    actionRow(
+                        tag = "setup_manual",
+                        title = getString(R.string.setup_manual_adb_title),
+                        subtitle = getString(if (mode.supportsWirelessPairing()) R.string.setup_manual_adb_desc_google else R.string.setup_manual_adb_desc_fire),
+                        helpText = getString(R.string.setup_manual_adb_help),
+                    ) { showManualCommandsDialog() },
                 )
             }
         }
@@ -1001,6 +1023,12 @@ class MainActivity : AppCompatActivity() {
                     contextTitleView.text = title
                     contextDescView.text = helpText
                     updateContextRequirement(missingReqs)
+                    post {
+                        requestRectangleOnScreen(
+                            Rect(0, -dp(56f), width, height + dp(84f)),
+                            false,
+                        )
+                    }
                 }
             }
             setOnClickListener { onClick() }
@@ -1016,7 +1044,7 @@ class MainActivity : AppCompatActivity() {
                 context = this,
                 eyebrow = getString(R.string.modal_eyebrow_setup),
                 title = getString(R.string.adb_off_title),
-                message = getString(R.string.adb_off_msg),
+                message = getString(if (mode == DeviceMode.ANDROID_TV) R.string.adb_off_msg_android else R.string.adb_off_msg),
                 positiveLabel = getString(R.string.open_dev_options),
                 negativeLabel = getString(R.string.close_btn),
             ) { openDeveloperOptions() }
@@ -1665,7 +1693,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun handleOnboardingStep(step: OnboardingStep) {
-        if (mode == DeviceMode.GOOGLE_TV) {
+        if (mode == DeviceMode.GOOGLE_TV && mode.supportsWirelessPairing()) {
             if (step == OnboardingStep.CONNECT) {
                 if (!onboardingQrActive) startOnboardingQr()
             } else if (onboardingQrActive) {
@@ -1695,7 +1723,7 @@ class MainActivity : AppCompatActivity() {
         onboardingView?.setQrState(QrPairingService.State())
         rootFrame.postDelayed({
             val view = onboardingView ?: return@postDelayed
-            if (mode == DeviceMode.GOOGLE_TV &&
+            if (mode == DeviceMode.GOOGLE_TV && mode.supportsWirelessPairing() &&
                 view.currentStep == OnboardingStep.CONNECT &&
                 !onboardingQrActive
             ) {
@@ -1736,7 +1764,7 @@ class MainActivity : AppCompatActivity() {
                 context = this,
                 eyebrow = getString(R.string.modal_eyebrow_setup),
                 title = getString(R.string.adb_off_title),
-                message = getString(R.string.adb_off_msg),
+                message = getString(if (mode == DeviceMode.ANDROID_TV) R.string.adb_off_msg_android else R.string.adb_off_msg),
                 positiveLabel = getString(R.string.open_dev_options),
                 negativeLabel = getString(R.string.close_btn),
             ) { openDeveloperOptions() }
@@ -1836,13 +1864,14 @@ class MainActivity : AppCompatActivity() {
         val hasSofadrop = ScreensaverManager.findSofadropPackage(this) != null
         fun status(ok: Boolean): ItemStatus = if (ok) ItemStatus.ALLOWED else ItemStatus.WARNING
 
+        val directAndroidTv = deviceMode == DeviceMode.ANDROID_TV && deviceMode.usesDirectSelfAdb()
         when {
             deviceMode.isFireTv -> {
                 items += StepItem("secure", getString(R.string.onb_item_secure_settings), status(hasSecure))
                 items += StepItem("overlay", getString(R.string.onb_item_overlay), status(hasOverlay))
                 items += StepItem("a11y", getString(R.string.onb_item_accessibility), status(hasA11y))
             }
-            deviceMode == DeviceMode.GOOGLE_TV -> {
+            deviceMode == DeviceMode.GOOGLE_TV || directAndroidTv -> {
                 items += StepItem("secure", getString(R.string.onb_item_secure_settings), status(hasSecure))
                 items += StepItem("a11y", getString(R.string.onb_item_accessibility), status(hasA11y))
             }
@@ -1874,7 +1903,7 @@ class MainActivity : AppCompatActivity() {
             items += StepItem("auto_restore", getString(R.string.onb_item_auto_restore), status(ok))
         }
 
-        val hasCoreA11y = deviceMode.isFireTv || deviceMode == DeviceMode.GOOGLE_TV
+        val hasCoreA11y = deviceMode.isFireTv || deviceMode == DeviceMode.GOOGLE_TV || directAndroidTv
         if (choices.remoteShortcuts && !hasCoreA11y) {
             items += StepItem("shortcuts", getString(R.string.onb_item_shortcuts), status(hasA11y))
         }
@@ -1888,13 +1917,15 @@ class MainActivity : AppCompatActivity() {
     private fun fireTvWorkingItems(choices: OnboardingChoices): List<StepItem> = buildList {
         add(StepItem("adb", getString(R.string.onb_item_local_adb), ItemStatus.WORKING))
         add(StepItem("secure", getString(R.string.onb_item_secure_settings), ItemStatus.PENDING))
-        add(StepItem("overlay", getString(R.string.onb_item_overlay), ItemStatus.PENDING))
+        if (mode.isFireTv) {
+            add(StepItem("overlay", getString(R.string.onb_item_overlay), ItemStatus.PENDING))
+        }
         add(StepItem("a11y", getString(R.string.onb_item_accessibility), ItemStatus.PENDING))
         if (choices.setScreensaver) {
-            val label = if (mode == DeviceMode.FIRE_OS_8) {
-                getString(R.string.onb_item_fire8_ambient)
-            } else {
-                getString(R.string.onb_item_screensaver)
+            val label = when (mode) {
+                DeviceMode.FIRE_OS_8 -> getString(R.string.onb_item_fire8_ambient)
+                DeviceMode.ANDROID_TV -> getString(R.string.onb_item_screensaver_selected)
+                else -> getString(R.string.onb_item_screensaver)
             }
             add(StepItem("screensaver", label, ItemStatus.PENDING))
         }

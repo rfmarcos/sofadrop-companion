@@ -115,6 +115,37 @@ class OnboardingStateTest {
     }
 
     @Test
+    fun oldAndroidTvWithoutDreamPickerUsesDirectSelfAdbInsteadOfGoogleTv() {
+        assertEquals(
+            DeviceMode.ANDROID_TV,
+            DeviceMode.detect(isFireTv = false, isGoogleTv = false, sdkInt = 28, hasDreamPicker = false),
+        )
+        assertEquals(
+            DeviceMode.ANDROID_TV,
+            DeviceMode.detect(isFireTv = false, isGoogleTv = false, sdkInt = 29, hasDreamPicker = false),
+        )
+        assertEquals(
+            DeviceMode.ANDROID_TV,
+            DeviceMode.detect(isFireTv = false, isGoogleTv = false, sdkInt = 30, hasDreamPicker = true),
+        )
+        assertEquals(
+            DeviceMode.GOOGLE_TV,
+            DeviceMode.detect(isFireTv = false, isGoogleTv = false, sdkInt = 30, hasDreamPicker = false),
+        )
+        assertTrue(DeviceMode.ANDROID_TV.usesDirectSelfAdb(sdkInt = 28))
+        assertFalse(DeviceMode.ANDROID_TV.usesDirectSelfAdb(sdkInt = 30))
+        assertFalse(DeviceMode.ANDROID_TV.supportsWirelessPairing(sdkInt = 28))
+        assertTrue(DeviceMode.ANDROID_TV.supportsWirelessPairing(sdkInt = 30))
+        assertTrue(DeviceMode.FIRE_OS_7.usesDirectSelfAdb(sdkInt = 30))
+        assertTrue(DeviceMode.FIRE_OS_8.usesDirectSelfAdb(sdkInt = 34))
+        assertFalse(DeviceMode.FIRE_OS_8.supportsWirelessPairing(sdkInt = 34))
+        assertTrue(DeviceMode.GOOGLE_TV.usesDirectSelfAdb(sdkInt = 28))
+        assertFalse(DeviceMode.GOOGLE_TV.usesDirectSelfAdb(sdkInt = 30))
+        assertFalse(DeviceMode.GOOGLE_TV.supportsWirelessPairing(sdkInt = 28))
+        assertTrue(DeviceMode.GOOGLE_TV.supportsWirelessPairing(sdkInt = 30))
+    }
+
+    @Test
     fun onboardingChoicesDefaultsAndStepItemsWork() {
         val defaults = OnboardingChoices()
         assertTrue(defaults.setScreensaver)

@@ -108,7 +108,7 @@ object SetupManager {
     fun manualAdbCommands(context: Context, mode: DeviceMode): String {
         val ip = localIpAddress(context) ?: "TV-IP"
         val pkg = context.packageName
-        val header = if (mode.isFireTv) {
+        val header = if (mode.usesDirectSelfAdb()) {
             "adb connect $ip:5555"
         } else {
             "adb pair $ip:PAIRING_PORT\nadb connect $ip:PORT"
