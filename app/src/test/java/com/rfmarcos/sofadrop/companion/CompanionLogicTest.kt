@@ -12,6 +12,10 @@ class CompanionLogicTest {
     fun deviceModeDetectsFireTvGoogleTvAndAndroidTv() {
         assertEquals(DeviceMode.FIRE_OS_8, DeviceMode.detect(isFireTv = true, isGoogleTv = false, sdkInt = 30, hasDreamPicker = false))
         assertEquals(DeviceMode.FIRE_OS_7, DeviceMode.detect(isFireTv = true, isGoogleTv = false, sdkInt = 28, hasDreamPicker = false))
+        assertEquals(DeviceMode.FIRE_OS_7, DeviceMode.detect(isFireTv = true, isGoogleTv = false, sdkInt = 25, hasDreamPicker = false))
+        assertTrue(DeviceMode.FIRE_OS_7.usesDirectSelfAdb(sdkInt = 25))
+        assertFalse(DeviceMode.FIRE_OS_7.supportsWirelessPairing(sdkInt = 25))
+        assertTrue(DeviceMode.FIRE_OS_7.usesDreamService)
         assertEquals(DeviceMode.GOOGLE_TV, DeviceMode.detect(isFireTv = false, isGoogleTv = true, sdkInt = 34, hasDreamPicker = false))
         assertEquals(DeviceMode.ANDROID_TV, DeviceMode.detect(isFireTv = false, isGoogleTv = false, sdkInt = 30, hasDreamPicker = true))
         assertEquals(DeviceMode.GOOGLE_TV, DeviceMode.detect(isFireTv = false, isGoogleTv = false, sdkInt = 33, hasDreamPicker = false))

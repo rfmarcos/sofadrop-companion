@@ -42,11 +42,13 @@ object UpdateInstaller {
                     conn.disconnect()
                 }
                 val callbackIntent = Intent(context, InstallResultReceiver::class.java)
+                val flags = PendingIntent.FLAG_UPDATE_CURRENT or
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
                 val callback = PendingIntent.getBroadcast(
                     context,
                     sessionId,
                     callbackIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
+                    flags,
                 )
                 session.commit(callback.intentSender)
             }
