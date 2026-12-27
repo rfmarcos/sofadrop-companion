@@ -17,16 +17,16 @@ It is designed to work alongside **[Sofadrop](https://github.com/rfmarcos/sofadr
 
 | Platform | Detection / setup | Screensaver behavior |
 |---|---|---|
-| **Android TV** (classic, Android 8.0+) | Opens the system screensaver picker (`ACTION_DREAM_SETTINGS`) so you can choose Sofadrop or another screensaver directly. On **Android TV < 11 (API < 30)** it also offers on-TV self-ADB setup; **Android TV 11+** offers phone QR pairing when Secure settings are needed. Manual ADB commands are always available as fallback. | Standard `DreamService` picker, idle delay and optional remote shortcuts. |
+| **Android TV** (classic, Android 7.1+) | Opens the system screensaver picker (`ACTION_DREAM_SETTINGS`) so you can choose Sofadrop or another screensaver directly. On **Android TV < 11 (API < 30)** it also offers on-TV self-ADB setup; **Android TV 11+** offers phone QR pairing when Secure settings are needed. Manual ADB commands are always available as fallback. | Standard `DreamService` picker, idle delay and optional remote shortcuts. |
 | **Google TV** (Android 12 / 14+) | Pair from your phone: scan a QR code on the TV to open a local setup page in your phone browser, then enter the 6-digit Wireless Debugging pairing code. The TV finds the Wireless Debugging ports on its own via mDNS. Manual ADB commands are the fallback. | Lists every installed `DreamService` (Sofadrop and the original TV screensaver highlighted), idle delay, auto-restore after updates and optional remote shortcuts. |
-| **Fire OS 7** | On-TV setup with no PC: Companion runs a short-lived local loopback VPN to talk to the TV's own `adbd`, grants its permissions and enables Accessibility. Accept the VPN request and "Allow USB debugging?" on the TV. | Writes the system `DreamService` screensaver (`screensaver_components` and default), idle delay (including `contextual_screen_off_timeout`), auto-restore after updates and optional remote shortcuts. |
-| **Fire OS 8+** | Same on-TV self-ADB setup as Fire OS 7. | Fire OS 8 ignores `screensaver_components` and always starts Amazon's Ambient Experience, so Companion offers **Replace Ambient Experience with Sofadrop**: it detects when Ambient Experience starts and opens Sofadrop's `SofascreenActivity` cleanly on top. Needs Sofadrop installed, Overlay permission and Accessibility. |
+| **Fire OS 6 / 7** | On-TV setup with no PC: Companion runs a short-lived local loopback VPN to talk to the TV's own `adbd`, grants its permissions and enables Accessibility. Accept the VPN request and "Allow USB debugging?" on the TV. | Writes the system `DreamService` screensaver (`screensaver_components` and default), idle delay (including `contextual_screen_off_timeout`), auto-restore after updates and optional remote shortcuts. |
+| **Fire OS 8+** | Same on-TV self-ADB setup as Fire OS 6 / 7. | Fire OS 8 ignores `screensaver_components` and always starts Amazon's Ambient Experience, so Companion offers **Replace Ambient Experience with Sofadrop**: it detects when Ambient Experience starts and opens Sofadrop's `SofascreenActivity` cleanly on top. Needs Sofadrop installed, Overlay permission and Accessibility. |
 
 ## Features
 
 * **Screensaver switcher without a PC**: choose any installed `DreamService` screensaver from a list (Sofadrop and your original TV screensaver are badged and sorted first), plus a configurable idle delay (2, 5, 10, 15 or 30 minutes). A **Test Sofadrop screensaver now** action launches it immediately.
 * **Undo & restore**: one action restores your original screensaver, disables Companion's Accessibility service, clears mapped buttons and removes Companion's saved settings.
-* **Restore after TV updates**: Companion remembers your chosen screensaver and re-applies it after a reboot or app update if the system reset it (`BootReceiver`). The toggle is shown on Fire OS 7 and Google TV.
+* **Restore after TV updates**: Companion remembers your chosen screensaver and re-applies it after a reboot or app update if the system reset it (`BootReceiver`). The toggle is shown on Fire OS 6 / 7 and Google TV.
 * **Fire OS 8 Ambient Experience replacement**: watches for Ambient Experience launching on idle (ignoring its settings and onboarding screens, with a 2.5 s cooldown) and opens Sofadrop's screensaver over it. Pressing Back returns to the launcher.
 * **Remote shortcuts for Sofadrop**: map a remote button to **Open current wallpaper's title** or **Start Sofadrop screensaver**, with **short press** or **long press (0.5 s)**. The same button can trigger one action on a short press and the other on a long press.
   * Works through an `AccessibilityService` key filter (no low-level `EVIOCGRAB` input capture), so it coexists with **Home Redirect**, Projectivy and other remappers.
@@ -43,7 +43,7 @@ It is designed to work alongside **[Sofadrop](https://github.com/rfmarcos/sofadr
 2. Install **Sofadrop Companion** using [Downloader](https://www.aftvnews.com/downloader/) with code **`5452369`**, or download the latest APK: [**sofadrop-companion.apk**](https://github.com/rfmarcos/sofadrop-companion/releases/latest/download/sofadrop-companion.apk).
 3. Open **Sofadrop Companion** and follow the guided setup.
 
-Requires **Android 8.0 or later** (`minSdk 26`).
+Requires **Android 7.1 or later** (`minSdk 25`).
 
 > **Google Play Protect** may block the APK's install. Choose **More details → Install anyway**.
 
