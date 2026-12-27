@@ -256,11 +256,17 @@ class QrPairingService : Service() {
     }
 
     private fun buildNotification(): Notification {
-        val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "QR Setup", NotificationManager.IMPORTANCE_MIN),
-        )
-        return Notification.Builder(this, CHANNEL_ID)
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = getSystemService(NotificationManager::class.java)
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL_ID, "QR Setup", NotificationManager.IMPORTANCE_MIN),
+            )
+            Notification.Builder(this, CHANNEL_ID)
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(this)
+        }
+        return builder
             .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.qr_notif_text))
             .setSmallIcon(android.R.drawable.ic_menu_manage)
@@ -283,7 +289,11 @@ class QrPairingService : Service() {
 
         fun start(context: Context) {
             val intent = Intent(context, QrPairingService::class.java)
-            context.startForegroundService(intent)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(intent)
+            } else {
+                context.startService(intent)
+            }
         }
 
         fun stop(context: Context) {

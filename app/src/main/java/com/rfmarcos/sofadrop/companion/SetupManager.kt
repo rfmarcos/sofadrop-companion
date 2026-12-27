@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.Build
 import android.provider.Settings
 import java.net.Inet4Address
 import java.net.NetworkInterface
@@ -22,7 +23,8 @@ object SetupManager {
         Settings.canDrawOverlays(context)
 
     fun canRequestPackageInstalls(context: Context): Boolean =
-        runCatching { context.packageManager.canRequestPackageInstalls() }.getOrDefault(false)
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+            runCatching { context.packageManager.canRequestPackageInstalls() }.getOrDefault(false)
 
     fun isAccessibilityEnabled(context: Context): Boolean {
         val enabled = Settings.Secure.getInt(context.contentResolver, Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 1

@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Rect
 import android.net.Uri
 import android.net.VpnService
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.TextUtils
@@ -882,7 +883,7 @@ class MainActivity : AppCompatActivity() {
             })
             val deviceName = when (mode) {
                 DeviceMode.FIRE_OS_8 -> R.string.device_fire_os_8
-                DeviceMode.FIRE_OS_7 -> R.string.device_fire_os_7
+                DeviceMode.FIRE_OS_7 -> if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) R.string.device_fire_os_6 else R.string.device_fire_os_7
                 DeviceMode.GOOGLE_TV -> R.string.device_google_tv
                 DeviceMode.ANDROID_TV -> R.string.device_android_tv
             }
@@ -1533,11 +1534,15 @@ class MainActivity : AppCompatActivity() {
                 positiveLabel = getString(R.string.install_unknown_btn),
                 negativeLabel = getString(R.string.cancel_btn),
             ) {
-                val intent = Intent(
-                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                    Uri.parse("package:$packageName"),
-                )
-                if (runCatching { startActivity(intent) }.isFailure) {
+                val opened = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && runCatching {
+                    startActivity(
+                        Intent(
+                            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:$packageName"),
+                        ),
+                    )
+                }.isSuccess
+                if (!opened) {
                     runCatching { startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS)) }
                 }
             }

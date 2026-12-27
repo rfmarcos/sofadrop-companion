@@ -520,7 +520,7 @@ class OnboardingView(
     private fun devicePill(): TextView {
         val deviceName = when (mode) {
             DeviceMode.FIRE_OS_8 -> R.string.device_fire_os_8
-            DeviceMode.FIRE_OS_7 -> R.string.device_fire_os_7
+            DeviceMode.FIRE_OS_7 -> if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.P) R.string.device_fire_os_6 else R.string.device_fire_os_7
             DeviceMode.GOOGLE_TV -> R.string.device_google_tv
             DeviceMode.ANDROID_TV -> R.string.device_android_tv
         }
